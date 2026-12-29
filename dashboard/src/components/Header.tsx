@@ -41,7 +41,7 @@ export function Header({ data }: HeaderProps) {
             </div>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-400">
               <span>
-                Multi-tenant FastAPI benchmark — CodeRabbit vs. Greptile vs. Diff-Only Baseline
+                Multi-tenant FastAPI benchmark — Greptile vs. Sourcery vs. Diff-Only Baseline
               </span>
               {data.repo && (
                 <span className="inline-flex items-center rounded border border-white/[0.08] bg-zinc-900/80 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 whitespace-nowrap">

@@ -50,7 +50,7 @@ const FALLBACK_COLORS = [
 
 export function getReviewerColor(name: string, index = 0): string {
   const key = name.toLowerCase();
-  if (key.includes('coderabbit') || key.includes('rabbit')) return '#38bdf8';
+  if (key.includes('sourcery')) return '#38bdf8';
   if (key.includes('greptile')) return '#a78bfa';
   if (key.includes('baseline') || key.includes('diff')) return '#fbbf24';
   if (key.includes('copilot')) return '#2dd4bf';
@@ -60,7 +60,7 @@ export function getReviewerColor(name: string, index = 0): string {
 
 export function formatReviewerLabel(name: string): string {
   const key = name.toLowerCase();
-  if (key === 'coderabbit') return 'CodeRabbit';
+  if (key === 'sourcery') return 'Sourcery';
   if (key === 'greptile') return 'Greptile';
   if (key === 'diff_only' || key === 'diff-only' || key === 'diff_only_baseline') {
     return 'Diff-Only';

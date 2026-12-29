@@ -9,6 +9,28 @@ import { KpiStrip } from './components/KpiStrip';
 import { deriveKpis } from './lib/metrics';
 import type { PRMatrixEntry, ScorecardResults } from './types/results';
 
+const HIDDEN_REVIEWERS = new Set(['coderabbit']);
+
+function filterVisibleReviewers(payload: ScorecardResults): ScorecardResults {
+  const isVisible = (name: string) => !HIDDEN_REVIEWERS.has(name.toLowerCase());
+  const reviewers = (payload.reviewers ?? []).filter(isVisible);
+  const reviewer_metrics = Object.fromEntries(
+    Object.entries(payload.reviewer_metrics ?? {}).filter(([name]) => isVisible(name)),
+  );
+  const pr_matrix = (payload.pr_matrix ?? []).map((entry) => ({
+    ...entry,
+    reviewer_results: Object.fromEntries(
+      Object.entries(entry.reviewer_results ?? {}).filter(([name]) => isVisible(name)),
+    ),
+  }));
+  return {
+    ...payload,
+    reviewers,
+    reviewer_metrics,
+    pr_matrix,
+  };
+}
+
 function isValidResultsPayload(value: unknown): value is ScorecardResults {
   if (!value || typeof value !== 'object') return false;
   const candidate = value as Partial<ScorecardResults>;
@@ -50,7 +72,7 @@ export default function App() {
         if (!isValidResultsPayload(json)) {
           throw new Error('results.json does not match the expected ScorecardResults schema.');
         }
-        setData(json);
+        setData(filterVisibleReviewers(json));
       } catch (err) {
         if (controller.signal.aborted) return;
         const msg = err instanceof Error ? err.message : 'Unknown error loading benchmark data.';
