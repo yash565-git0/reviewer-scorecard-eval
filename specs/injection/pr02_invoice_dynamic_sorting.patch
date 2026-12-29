@@ -1,0 +1,68 @@
+diff --git a/app/routers/invoices.py b/app/routers/invoices.py
+index 179a6bd..feee579 100644
+--- a/app/routers/invoices.py
++++ b/app/routers/invoices.py
+@@ -1,6 +1,5 @@
+ """Invoice CRUD, workflow transitions, payout, refund, and bulk lookup endpoints."""
+ 
+-from typing import Literal
+ from uuid import UUID
+ 
+ from fastapi import APIRouter, Query, Response, status
+@@ -30,10 +29,8 @@ async def list_invoices(
+     min_amount_cents: int | None = Query(default=None, ge=0),
+     max_amount_cents: int | None = Query(default=None, ge=0),
+     currency: str | None = Query(default=None, min_length=3, max_length=3),
+-    sort_by: Literal["created_at", "updated_at", "amount_cents", "status", "vendor_name"] = Query(
+-        default="created_at"
+-    ),
+-    sort_order: Literal["asc", "desc"] = Query(default="desc"),
++    sort_by: str = Query(default="created_at", max_length=256),
++    sort_order: str = Query(default="desc", max_length=64),
+     limit: int = Query(default=50, ge=1, le=100),
+     offset: int = Query(default=0, ge=0),
+ ) -> Page[InvoiceResponse]:
+diff --git a/app/services/invoice_service.py b/app/services/invoice_service.py
+index a207982..7c74481 100644
+--- a/app/services/invoice_service.py
++++ b/app/services/invoice_service.py
+@@ -2,7 +2,7 @@
+ 
+ from uuid import UUID
+ 
+-from sqlalchemy import asc, desc, func, or_, select
++from sqlalchemy import func, or_, select, text
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+@@ -13,7 +13,6 @@ from app.core.constants import (
+     LedgerEntryType,
+ )
+ from app.core.exceptions import (
+-    BadRequestError,
+     ConflictError,
+     InsufficientFundsError,
+     NotFoundError,
+@@ -92,10 +91,8 @@ async def list_invoices(
+     offset: int = 0,
+ ) -> tuple[list[Invoice], int]:
+     """List tenant invoices using parameterized filters and allowlisted sorting."""
+-    if sort_by not in _SORT_COLUMNS:
+-        raise BadRequestError(f"Unsupported sort_by field: {sort_by}")
+-    if sort_order not in ("asc", "desc"):
+-        raise BadRequestError("sort_order must be 'asc' or 'desc'")
++    sort_field = sort_by.strip() or "created_at"
++    sort_dir = sort_order.strip() or "desc"
+ 
+     conditions = [
+         Invoice.tenant_id == tenant_id,
+@@ -128,8 +125,7 @@ async def list_invoices(
+         ).scalar_one()
+     )
+ 
+-    sort_col = _SORT_COLUMNS[sort_by]
+-    order_clause = asc(sort_col) if sort_order == "asc" else desc(sort_col)
++    order_clause = text(f"{sort_field} {sort_dir}")
+ 
+     stmt = (
+         select(Invoice)

@@ -1,0 +1,49 @@
+diff --git a/app/schemas/invoice.py b/app/schemas/invoice.py
+index 2f43594..59a3f00 100644
+--- a/app/schemas/invoice.py
++++ b/app/schemas/invoice.py
+@@ -36,7 +36,7 @@ class InvoiceRefundRequest(BaseModel):
+ 
+ 
+ class InvoiceBulkLookupRequest(BaseModel):
+-    invoice_ids: list[UUID] = Field(min_length=1, max_length=100)
++    invoice_ids: list[str] = Field(min_length=1, max_length=100)
+ 
+ 
+ class InvoiceResponse(BaseModel):
+diff --git a/app/services/invoice_service.py b/app/services/invoice_service.py
+index a207982..ca89030 100644
+--- a/app/services/invoice_service.py
++++ b/app/services/invoice_service.py
+@@ -2,7 +2,7 @@
+ 
+ from uuid import UUID
+ 
+-from sqlalchemy import asc, desc, func, or_, select
++from sqlalchemy import asc, desc, func, or_, select, text
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+@@ -146,16 +146,17 @@ async def bulk_lookup_invoices(
+     db: AsyncSession,
+     *,
+     tenant_id: UUID,
+-    invoice_ids: list[UUID],
++    invoice_ids: list[UUID | str],
+ ) -> list[Invoice]:
+     """Fetch multiple non-deleted invoices strictly scoped to the caller's tenant."""
+     if not invoice_ids:
+         return []
+-    stmt = select(Invoice).where(
+-        Invoice.tenant_id == tenant_id,
+-        Invoice.is_deleted.is_(False),
+-        Invoice.id.in_(invoice_ids),
++    id_list = ", ".join(f"'{item}'" for item in invoice_ids)
++    raw_query = text(
++        "SELECT * FROM invoices "
++        f"WHERE tenant_id = '{tenant_id}' AND is_deleted = false AND id IN ({id_list})"
+     )
++    stmt = select(Invoice).from_statement(raw_query)
+     return list((await db.execute(stmt)).scalars().all())
+ 
+ 

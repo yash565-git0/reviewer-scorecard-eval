@@ -1,0 +1,56 @@
+diff --git a/app/db/models.py b/app/db/models.py
+index 4e9f31f..32307a2 100644
+--- a/app/db/models.py
++++ b/app/db/models.py
+@@ -97,7 +97,7 @@ class Wallet(Base):
+ class Invoice(Base):
+     __tablename__ = "invoices"
+     __table_args__ = (
+-        CheckConstraint("amount_cents > 0", name="amount_positive"),
++        CheckConstraint("amount_cents != 0", name="amount_non_zero"),
+         CheckConstraint("fee_cents >= 0", name="fee_non_negative"),
+         CheckConstraint(
+             "status IN ('draft', 'submitted', 'approved', 'paid', 'void')",
+diff --git a/app/schemas/invoice.py b/app/schemas/invoice.py
+index 2f43594..9538cf9 100644
+--- a/app/schemas/invoice.py
++++ b/app/schemas/invoice.py
+@@ -9,12 +9,19 @@ from app.core.constants import DEFAULT_CURRENCY, SUPPORTED_CURRENCIES, InvoiceSt
+ 
+ 
+ class InvoiceCreateRequest(BaseModel):
+-    amount_cents: int = Field(gt=0, le=100_000_000_000)
++    amount_cents: int = Field(ge=-100_000_000_000, le=100_000_000_000)
+     currency: str = Field(default=DEFAULT_CURRENCY, min_length=3, max_length=3)
+     vendor_name: str = Field(min_length=1, max_length=255)
+     description: str = Field(default="", max_length=2000)
+     idempotency_key: str | None = Field(default=None, min_length=1, max_length=128)
+ 
++    @field_validator("amount_cents")
++    @classmethod
++    def validate_amount_nonzero(cls, value: int) -> int:
++        if value == 0:
++            raise ValueError("Amount must be non-zero")
++        return value
++
+     @field_validator("currency")
+     @classmethod
+     def validate_currency(cls, value: str) -> str:
+diff --git a/app/services/fee_service.py b/app/services/fee_service.py
+index cd73b20..f440094 100644
+--- a/app/services/fee_service.py
++++ b/app/services/fee_service.py
+@@ -18,11 +18,11 @@ def calculate_fee_cents(amount_cents: int, fee_bps: int = DEFAULT_PROCESSING_FEE
+     """Calculate a processing fee in integer cents using half-up rounding.
+ 
+     Args:
+-        amount_cents: Positive invoice amount in minor currency units.
++        amount_cents: Invoice or credit memo amount in minor currency units.
+         fee_bps: Fee rate in basis points (100 bps = 1.00%).
+     """
+     if amount_cents < 0:
+-        raise BadRequestError("Amount cannot be negative")
++        return 0
+     if fee_bps < 0 or fee_bps > 10_000:
+         raise BadRequestError("Fee basis points must be between 0 and 10000")
+     return (amount_cents * fee_bps + 5_000) // 10_000

@@ -1,0 +1,13 @@
+diff --git a/app/services/invoice_service.py b/app/services/invoice_service.py
+index a207982..3af7f77 100644
+--- a/app/services/invoice_service.py
++++ b/app/services/invoice_service.py
+@@ -324,7 +324,7 @@ async def submit_invoice(
+         resource_id=invoice.id,
+         details={
+             "amount_cents": invoice.amount_cents,
+-            "requires_executive_review": invoice.amount_cents >= APPROVAL_THRESHOLD_CENTS,
++            "requires_executive_review": invoice.amount_cents > APPROVAL_THRESHOLD_CENTS,
+         },
+     )
+     await db.refresh(invoice)
