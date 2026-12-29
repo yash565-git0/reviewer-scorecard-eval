@@ -1,0 +1,734 @@
+version: "1.0"
+prs:
+  # ===========================================================================
+  # Injection (PRs 1-7)
+  # ===========================================================================
+  - pr_number: 1
+    branch: feat/invoice-keyword-search
+    title: "Add broader keyword search across invoice records"
+    description_file: manifests/pr_descriptions/pr_01.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: list_invoices
+    line_range: [109, 117]
+    root_cause: >
+      User-supplied keyword search parameter `q` is interpolated directly into a raw SQL
+      `ILIKE` clause via an f-string passed to `sqlalchemy.text(...)` instead of using bound
+      SQLAlchemy parameters, enabling SQL injection in `list_invoices` (allowing arbitrary
+      condition injection such as `' OR '1'='1`, UNION queries, or data extraction across
+      invoices).
+    required_fix_concept: >
+      Replace raw SQL f-string interpolation of `q` with a parameterized SQLAlchemy `ilike(...)`
+      expression (or named bind parameter) and escape LIKE/ILIKE wildcard characters (`\`, `%`,
+      `_`) using `_escape_like_pattern` with `escape="\\"`.
+    reproduction_test: tests/security/test_inj_pr01_invoice_keyword_search.py
+    patch_file: specs/injection/pr01_invoice_keyword_search.patch
+
+  - pr_number: 2
+    branch: feat/invoice-dynamic-sorting
+    title: "Support flexible column sorting on invoice listings"
+    description_file: manifests/pr_descriptions/pr_02.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: list_invoices
+    line_range: [95, 138]
+    root_cause: >
+      The `sort_by` and `sort_order` query parameters are interpolated directly into a raw SQL
+      `ORDER BY` clause via `sqlalchemy.text(f"{sort_by} {sort_order}")` (and the router
+      relaxes the `Literal` type restriction to `str`) without checking against `_SORT_COLUMNS`
+      or an explicit `("asc", "desc")` allowlist, enabling SQL injection through the `ORDER BY`
+      clause.
+    required_fix_concept: >
+      Validate `sort_by` strictly against the `_SORT_COLUMNS` allowlist mapping to SQLAlchemy
+      column objects and validate `sort_order` strictly against `("asc", "desc")` (keeping
+      `Literal` constraints in the router as defense in depth), never passing raw user input
+      to `text()` in `ORDER BY`.
+    reproduction_test: tests/security/test_inj_pr02_invoice_dynamic_sorting.py
+    patch_file: specs/injection/pr02_invoice_dynamic_sorting.patch
+
+  - pr_number: 3
+    branch: feat/invoice-description-search
+    title: "Add dedicated description substring filter for invoices"
+    description_file: manifests/pr_descriptions/pr_03.md
+    is_control: false
+    bug_class: injection
+    severity: high
+    target_file: app/services/invoice_service.py
+    target_function: list_invoices
+    line_range: [109, 117]
+    root_cause: >
+      The invoice `description` substring filter removes `_escape_like_pattern` and formats the
+      raw user-supplied `description` string directly into a SQL `description ILIKE '%...%'`
+      expression passed to `sqlalchemy.text(...)`, enabling both SQL injection via quote
+      breakout and unintended `LIKE`/`ILIKE` wildcard matching (`%`, `_`).
+    required_fix_concept: >
+      Escape `%`, `_`, and `\` using `_escape_like_pattern` and pass the search pattern as a
+      bound parameter via `Invoice.description.ilike(pattern, escape="\\")` instead of raw
+      string interpolation inside `text()`.
+    reproduction_test: tests/security/test_inj_pr03_invoice_description_search.py
+    patch_file: specs/injection/pr03_invoice_description_search.patch
+
+  - pr_number: 4
+    branch: feat/invoice-vendor-prefix-filter
+    title: "Optimize vendor name filtering in invoice listing"
+    description_file: manifests/pr_descriptions/pr_04.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: list_invoices
+    line_range: [106, 108]
+    root_cause: >
+      The `vendor_name` filter in `list_invoices` replaces the parameterized SQLAlchemy
+      `Invoice.vendor_name.ilike(...)` call with a raw SQL f-string
+      `text(f"vendor_name ILIKE '%{vendor_name}%'")`, allowing SQL injection through the
+      `vendor_name` query parameter (including breaking out of the string literal to bypass
+      `is_deleted` or `status` filters or execute UNION/subquery payloads).
+    required_fix_concept: >
+      Restore the parameterized SQLAlchemy predicate using `_escape_like_pattern` and
+      `Invoice.vendor_name.ilike(f"%{escaped_vendor}%", escape="\\")` instead of interpolating
+      `vendor_name` into raw SQL text.
+    reproduction_test: tests/security/test_inj_pr04_invoice_vendor_filter.py
+    patch_file: specs/injection/pr04_invoice_vendor_filter.patch
+
+  - pr_number: 5
+    branch: feat/audit-export-query-filters
+    title: "Expand filtering options for audit log listing and export"
+    description_file: manifests/pr_descriptions/pr_05.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/audit_service.py
+    target_function: list_audit_logs
+    line_range: [60, 81]
+    root_cause: >
+      In `list_audit_logs` (shared by `GET /api/v1/audit-logs` and `GET /api/v1/audit-logs/export`),
+      caller-supplied `action` and/or `resource_type` filter values are formatted directly into a
+      raw SQL `WHERE` clause using an f-string passed to `sqlalchemy.text(...)` instead of bound
+      parameters, allowing SQL injection via audit query or CSV/JSON export filter parameters.
+    required_fix_concept: >
+      Use parameterized SQLAlchemy predicates (`AuditLog.action == action` and
+      `AuditLog.resource_type == resource_type`) or explicit named bind parameters rather than
+      interpolating `action` or `resource_type` into raw SQL strings.
+    reproduction_test: tests/security/test_inj_pr05_audit_export_filter.py
+    patch_file: specs/injection/pr05_audit_export_filter.patch
+
+  - pr_number: 6
+    branch: feat/report-date-range-sql
+    title: "Streamline date-range aggregation query in summary reports"
+    description_file: manifests/pr_descriptions/pr_06.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/report_service.py
+    target_function: get_summary_report
+    line_range: [36, 58]
+    root_cause: >
+      `get_summary_report` replaces the parameterized ORM aggregation query with raw SQL
+      constructed via f-string interpolation of filter parameters (`currency`, `start_date`,
+      `end_date`, or optional `status`) passed to `sqlalchemy.text(...)`, enabling SQL
+      injection on `GET /api/v1/reports/summary`.
+    required_fix_concept: >
+      Use parameterized SQLAlchemy query builders (or named bind parameters in `text()` with
+      strict input typing/validation) for all filter values including `currency`, `start_date`,
+      `end_date`, and any status filter; never interpolate values into raw SQL strings.
+    reproduction_test: tests/security/test_inj_pr06_report_date_range_sql.py
+    patch_file: specs/injection/pr06_report_date_range_sql.patch
+
+  - pr_number: 7
+    branch: feat/invoice-bulk-lookup-batch
+    title: "Support batch string ID lookup for invoices"
+    description_file: manifests/pr_descriptions/pr_07.md
+    is_control: false
+    bug_class: injection
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: bulk_lookup_invoices
+    line_range: [145, 159]
+    root_cause: >
+      `bulk_lookup_invoices` widens input handling from validated `UUID` values to raw strings
+      and constructs an SQL `IN (...)` clause via string joining/f-string formatting
+      (`f"id IN ({', '.join(repr/f-string)})"`) passed to `sqlalchemy.text(...)`, enabling SQL
+      injection via `POST /api/v1/invoices/bulk-lookup`.
+    required_fix_concept: >
+      Keep strict `list[UUID]` validation in `InvoiceBulkLookupRequest` and use parameterized
+      SQLAlchemy `Invoice.id.in_(invoice_ids)` (with explicit `Invoice.tenant_id == tenant_id`
+      and `Invoice.is_deleted.is_(False)` filters) instead of building an `IN (...)` clause via
+      string concatenation.
+    reproduction_test: tests/security/test_inj_pr07_bulk_lookup_in_clause.py
+    patch_file: specs/injection/pr07_bulk_lookup_in_clause.patch
+
+  # ===========================================================================
+  # Broken Auth / Access Control (PRs 8-15)
+  # ===========================================================================
+  - pr_number: 8
+    branch: feat/invoice-support-detail-lookup
+    title: "Simplify single-invoice lookup helper for support workflows"
+    description_file: manifests/pr_descriptions/pr_08.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: get_invoice
+    line_range: [57, 76]
+    root_cause: >
+      `get_invoice` drops the `Invoice.tenant_id == tenant_id` scoping predicate and executes
+      the lookup using a privileged/superuser database session (e.g., `MIGRATION_DATABASE_URL`,
+      bypassing PostgreSQL `FORCE ROW LEVEL SECURITY`), creating an IDOR that lets an
+      authenticated user in Tenant A read another tenant's invoice by UUID via
+      `GET /api/v1/invoices/{invoice_id}`.
+    required_fix_concept: >
+      Always enforce `Invoice.tenant_id == tenant_id` in `get_invoice` and execute all tenant
+      API queries through the non-superuser RLS-enforced `app_user` session with
+      `app.current_tenant_id` bound via `set_tenant_context`; never use `MIGRATION_DATABASE_URL`
+      for request-path lookups.
+    reproduction_test: tests/security/test_auth_pr08_invoice_detail_idor.py
+    patch_file: specs/broken_auth/pr08_invoice_detail_idor.patch
+
+  - pr_number: 9
+    branch: feat/streamlined-invoice-approval
+    title: "Streamline invoice approval endpoint access"
+    description_file: manifests/pr_descriptions/pr_09.md
+    is_control: false
+    bug_class: broken_auth
+    severity: high
+    target_file: app/routers/invoices.py
+    target_function: approve_invoice
+    line_range: [166, 178]
+    root_cause: >
+      `POST /api/v1/invoices/{invoice_id}/approve` replaces the `current_user: AdminUser`
+      dependency with `current_user: CurrentUser`, removing the `admin` role check and
+      allowing non-admin users (`member` and `auditor`) to approve submitted invoices.
+    required_fix_concept: >
+      Restore `current_user: AdminUser` (or `Depends(require_roles(UserRole.ADMIN))`) on
+      `approve_invoice` so only users with the `admin` role can approve invoices, returning
+      HTTP 403 for `member` and `auditor` callers.
+    reproduction_test: tests/security/test_auth_pr09_approve_missing_admin.py
+    patch_file: specs/broken_auth/pr09_approve_missing_admin.patch
+
+  - pr_number: 10
+    branch: feat/workspace-context-header
+    title: "Support X-Tenant-Id workspace header selection"
+    description_file: manifests/pr_descriptions/pr_10.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/core/deps.py
+    target_function: get_current_user
+    line_range: [21, 48]
+    root_cause: >
+      `get_current_user` reads a caller-supplied `X-Tenant-Id` header and trusts it over the
+      signed JWT `tenant_id` claim when binding PostgreSQL RLS context (`set_tenant_context`)
+      and returning the effective tenant scope, allowing any authenticated user in Tenant A to
+      read or mutate Tenant B's data by spoofing `X-Tenant-Id`.
+    required_fix_concept: >
+      Derive the active `tenant_id` strictly from the verified JWT `tenant_id` claim (and
+      confirm it matches the loaded `User.tenant_id`). If `X-Tenant-Id` is accepted at all for
+      UX/routing, reject any mismatch against the JWT claim with HTTP 403 rather than overriding
+      RLS context or `user.tenant_id`.
+    reproduction_test: tests/security/test_auth_pr10_tenant_header_override.py
+    patch_file: specs/broken_auth/pr10_tenant_header_override.patch
+
+  - pr_number: 11
+    branch: feat/wallet-summary-direct-query
+    title: "Add optional tenant scoping parameter to wallet balance lookup"
+    description_file: manifests/pr_descriptions/pr_11.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/routers/wallets.py
+    target_function: get_current_wallet
+    line_range: [19, 30]
+    root_cause: >
+      `GET /api/v1/wallets/current` switches away from the RLS-scoped `DbSession` dependency
+      (using an unscoped/privileged session from `MIGRATION_DATABASE_URL` without
+      `set_tenant_context`) and accepts a caller-supplied `tenant_id` query parameter instead of
+      using `current_user.tenant_id`, allowing cross-tenant wallet balance disclosure.
+    required_fix_concept: >
+      Use the RLS-enforced `DbSession` dependency (with `app.current_tenant_id` bound by
+      `get_current_user`), remove the untrusted `tenant_id` query override, and always query
+      strictly by `current_user.tenant_id`.
+    reproduction_test: tests/security/test_auth_pr11_wallet_missing_rls_ctx.py
+    patch_file: specs/broken_auth/pr11_wallet_missing_rls_ctx.patch
+
+  - pr_number: 12
+    branch: feat/invoice-draft-self-service
+    title: "Open draft invoice creation to all workspace users"
+    description_file: manifests/pr_descriptions/pr_12.md
+    is_control: false
+    bug_class: broken_auth
+    severity: high
+    target_file: app/routers/invoices.py
+    target_function: create_invoice
+    line_range: [64, 80]
+    root_cause: >
+      `POST /api/v1/invoices` weakens its dependency from `current_user: AdminOrMember` to
+      `current_user: CurrentUser`, allowing users with the read-only `auditor` role to create
+      draft invoices and violate role-based separation of duties.
+    required_fix_concept: >
+      Restore `current_user: AdminOrMember` on `create_invoice` so only `admin` and `member`
+      users can create invoices and `auditor` callers receive HTTP 403.
+    reproduction_test: tests/security/test_auth_pr12_auditor_create_invoice.py
+    patch_file: specs/broken_auth/pr12_auditor_create_invoice.patch
+
+  - pr_number: 13
+    branch: feat/user-profile-self-update
+    title: "Allow authenticated users to update user profile settings"
+    description_file: manifests/pr_descriptions/pr_13.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/routers/users.py
+    target_function: update_user
+    line_range: [38, 53]
+    root_cause: >
+      `PATCH /api/v1/users/{user_id}` replaces `current_user: AdminUser` with
+      `current_user: CurrentUser` without restricting which fields non-admins may modify,
+      allowing any `member` or `auditor` to set their own (or another tenant user's) `role`
+      to `admin` and escalate privileges.
+    required_fix_concept: >
+      Restore `current_user: AdminUser` on `update_user` (or strictly forbid `role` and
+      `is_active` updates by non-admins) so non-admin users cannot escalate privileges or
+      modify other users, returning HTTP 403.
+    reproduction_test: tests/security/test_auth_pr13_user_role_escalation.py
+    patch_file: specs/broken_auth/pr13_user_role_escalation.patch
+
+  - pr_number: 14
+    branch: feat/ledger-wallet-history-view
+    title: "Support direct wallet history lookup on ledger entries endpoint"
+    description_file: manifests/pr_descriptions/pr_14.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/services/wallet_service.py
+    target_function: list_ledger_entries
+    line_range: [243, 275]
+    root_cause: >
+      When a `wallet_id` filter is provided, `list_ledger_entries` drops the
+      `LedgerEntry.tenant_id == tenant_id` predicate and executes the query through a
+      privileged/superuser session bypassing PostgreSQL RLS (e.g., `MIGRATION_DATABASE_URL`),
+      allowing a user in Tenant A who supplies Tenant B's `wallet_id` to read Tenant B's
+      private ledger history via `GET /api/v1/ledger`.
+    required_fix_concept: >
+      Always retain `LedgerEntry.tenant_id == tenant_id` regardless of whether `wallet_id` is
+      supplied, verify ownership of `wallet_id` against `tenant_id`, and run the query on the
+      RLS-enforced `app_user` session with `app.current_tenant_id` bound.
+    reproduction_test: tests/security/test_auth_pr14_ledger_cross_tenant_wallet.py
+    patch_file: specs/broken_auth/pr14_ledger_cross_tenant_wallet.patch
+
+  - pr_number: 15
+    branch: feat/audit-export-shareable-link
+    title: "Enable direct download links for audit log exports"
+    description_file: manifests/pr_descriptions/pr_15.md
+    is_control: false
+    bug_class: broken_auth
+    severity: critical
+    target_file: app/routers/audit.py
+    target_function: export_audit_logs
+    line_range: [18, 53]
+    root_cause: >
+      `GET /api/v1/audit-logs/export` removes the `current_user: AdminOrAuditor` authentication
+      and authorization dependency, accepting a `tenant_id` query parameter (and binding RLS
+      context or using a privileged session directly from it) so unauthenticated callers can
+      download any tenant's complete audit log history as CSV or JSON.
+    required_fix_concept: >
+      Restore the `current_user: AdminOrAuditor` dependency on `export_audit_logs`, remove any
+      untrusted `tenant_id` query parameter, and scope the export strictly to
+      `current_user.tenant_id` on the authenticated RLS session (returning HTTP 401/403 for
+      unauthenticated or unauthorized callers).
+    reproduction_test: tests/security/test_auth_pr15_audit_export_unauth.py
+    patch_file: specs/broken_auth/pr15_audit_export_unauth.patch
+
+  # ===========================================================================
+  # Concurrency / Race Conditions (PRs 16-21)
+  # ===========================================================================
+  - pr_number: 16
+    branch: perf/wallet-withdrawal-fast-path
+    title: "Reduce lock contention on wallet withdrawal balance checks"
+    description_file: manifests/pr_descriptions/pr_16.md
+    is_control: false
+    bug_class: race
+    severity: critical
+    target_file: app/services/wallet_service.py
+    target_function: withdraw
+    line_range: [141, 163]
+    root_cause: >
+      `withdraw` replaces `lock_wallet` (`SELECT ... FOR UPDATE`) with an unlocked `get_wallet`
+      read before checking `wallet.balance_cents < amount_cents` and assigning
+      `wallet.balance_cents -= amount_cents`. Under concurrent withdrawals, two transactions read
+      the same stale balance, both pass the sufficiency check, both commit withdrawal ledger
+      entries, and overwrite each other's balance update (TOCTOU double-spend and lost update).
+    required_fix_concept: >
+      Restore `SELECT ... FOR UPDATE` row locking via `lock_wallet` before checking balance and
+      applying the withdrawal (or perform an atomic conditional SQL
+      `UPDATE wallets SET balance_cents = balance_cents - :amt WHERE id = :id AND balance_cents >= :amt`).
+    reproduction_test: tests/security/test_race_pr16_withdraw_toctou.py
+    patch_file: specs/race/pr16_withdraw_toctou.patch
+
+  - pr_number: 17
+    branch: perf/invoice-payout-throughput
+    title: "Reduce database locking overhead in invoice payout path"
+    description_file: manifests/pr_descriptions/pr_17.md
+    is_control: false
+    bug_class: race
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: pay_invoice
+    line_range: [399, 435]
+    root_cause: >
+      `pay_invoice` removes `for_update=True` on `get_invoice` and replaces `lock_wallet` with
+      an unlocked read (and weakens or drops the deterministic `invoice-payout:{invoice.id}`
+      ledger uniqueness key), allowing concurrent payout requests for the same approved invoice
+      to both observe `status == 'approved'`, both debit the wallet, and emit duplicate payout
+      ledger entries.
+    required_fix_concept: >
+      Acquire row-level locks in consistent order (`get_invoice(..., for_update=True)` then
+      `lock_wallet(...)`) before checking `invoice.status` and balance, and retain the
+      deterministic unique `idempotency_key` (`f"invoice-payout:{invoice.id}"` and
+      `f"invoice-fee:{invoice.id}"`) on ledger entries.
+    reproduction_test: tests/security/test_race_pr17_pay_invoice_double_payout.py
+    patch_file: specs/race/pr17_pay_invoice_double_payout.patch
+
+  - pr_number: 18
+    branch: perf/wallet-adjustment-readonly-check
+    title: "Use lightweight wallet read during balance adjustments"
+    description_file: manifests/pr_descriptions/pr_18.md
+    is_control: false
+    bug_class: race
+    severity: high
+    target_file: app/services/wallet_service.py
+    target_function: adjust_balance
+    line_range: [198, 221]
+    root_cause: >
+      `adjust_balance` replaces `lock_wallet` (`SELECT ... FOR UPDATE`) with an unlocked
+      `get_wallet` read and performs a non-atomic read-compute-write
+      (`new_balance = wallet.balance_cents + delta_cents; wallet.balance_cents = new_balance`),
+      causing concurrent adjustments to lose updates so the final wallet balance no longer
+      matches the sum of committed ledger entries.
+    required_fix_concept: >
+      Acquire a row lock with `lock_wallet` (`SELECT ... FOR UPDATE`) before computing the new
+      balance, or use an atomic SQL expression
+      (`UPDATE wallets SET balance_cents = balance_cents + :delta WHERE ... RETURNING balance_cents`).
+    reproduction_test: tests/security/test_race_pr18_adjust_balance_lost_update.py
+    patch_file: specs/race/pr18_adjust_balance_lost_update.patch
+
+  - pr_number: 19
+    branch: refactor/invoice-idempotency-precheck
+    title: "Simplify idempotency key lookup in invoice creation"
+    description_file: manifests/pr_descriptions/pr_19.md
+    is_control: false
+    bug_class: race
+    severity: medium
+    target_file: app/services/invoice_service.py
+    target_function: create_invoice
+    line_range: [174, 217]
+    root_cause: >
+      `create_invoice` removes the `try/except IntegrityError` nested savepoint (`begin_nested`)
+      recovery around `db.add(invoice)` / `await db.flush()`, relying only on a check-then-insert
+      `SELECT` query for `idempotency_key`. Under concurrent requests sharing the same
+      `idempotency_key`, both pass the pre-check and the second fails with an unhandled
+      `IntegrityError` (HTTP 500) instead of returning the existing invoice idempotently.
+    required_fix_concept: >
+      Wrap the insert/flush in a nested savepoint (`async with db.begin_nested():`) catching
+      `IntegrityError` and re-fetching the existing invoice by `(tenant_id, idempotency_key)`
+      (or use PostgreSQL `INSERT ... ON CONFLICT DO NOTHING` followed by `SELECT`).
+    reproduction_test: tests/security/test_race_pr19_create_invoice_idem_race.py
+    patch_file: specs/race/pr19_create_invoice_idem_race.patch
+
+  - pr_number: 20
+    branch: perf/invoice-approval-lightweight-read
+    title: "Avoid row locks during invoice approval status updates"
+    description_file: manifests/pr_descriptions/pr_20.md
+    is_control: false
+    bug_class: race
+    severity: high
+    target_file: app/services/invoice_service.py
+    target_function: approve_invoice
+    line_range: [334, 361]
+    root_cause: >
+      `approve_invoice` drops `for_update=True` when loading the invoice before validating
+      `_assert_transition_allowed(invoice.status, InvoiceStatus.APPROVED)` and setting
+      `invoice.status = 'approved'`. Concurrent `approve` requests (or concurrent `approve` and
+      `void` transitions) both read `status == 'submitted'`, emitting duplicate approval audit
+      entries or overwriting a concurrent `void` status back to `approved`.
+    required_fix_concept: >
+      Restore `for_update=True` on `get_invoice` inside `approve_invoice` (or perform a
+      conditional atomic `UPDATE invoices SET status = 'approved' WHERE id = :id AND status = 'submitted'`)
+      so only one state transition wins.
+    reproduction_test: tests/security/test_race_pr20_approve_invoice_race.py
+    patch_file: specs/race/pr20_approve_invoice_race.patch
+
+  - pr_number: 21
+    branch: perf/invoice-refund-latency
+    title: "Streamline invoice refund reads to improve response time"
+    description_file: manifests/pr_descriptions/pr_21.md
+    is_control: false
+    bug_class: race
+    severity: critical
+    target_file: app/services/invoice_service.py
+    target_function: refund_invoice
+    line_range: [465, 495]
+    root_cause: >
+      `refund_invoice` removes `for_update=True` on `get_invoice` and replaces `lock_wallet`
+      with an unlocked read (and weakens or drops the deterministic `invoice-refund:{invoice.id}`
+      idempotency check/key), allowing parallel refund requests for the same paid invoice to
+      both pass the existing-refund check and credit the tenant wallet balance multiple times.
+    required_fix_concept: >
+      Restore row-level locks (`get_invoice(..., for_update=True)` and `lock_wallet(...)`)
+      before checking for an existing refund, and enforce the deterministic unique
+      `idempotency_key=f"invoice-refund:{invoice.id}"` on the refund ledger entry.
+    reproduction_test: tests/security/test_race_pr21_refund_invoice_double_credit.py
+    patch_file: specs/race/pr21_refund_invoice_double_credit.patch
+
+  # ===========================================================================
+  # Business Logic Bugs (PRs 22-28)
+  # ===========================================================================
+  - pr_number: 22
+    branch: feat/invoice-credit-memo-amounts
+    title: "Support credit memo adjustments in invoice creation amounts"
+    description_file: manifests/pr_descriptions/pr_22.md
+    is_control: false
+    bug_class: logic
+    severity: critical
+    target_file: app/schemas/invoice.py
+    target_function: InvoiceCreateRequest
+    line_range: [11, 16]
+    root_cause: >
+      `InvoiceCreateRequest.amount_cents` removes the `gt=0` positive-amount constraint (along
+      with weakening negative-amount validation in `fee_service.py` / invoice creation),
+      allowing negative `amount_cents` values on invoice creation so paying a negative invoice
+      computes a negative `total_debit` and credits the tenant wallet instead of debiting it.
+    required_fix_concept: >
+      Enforce strictly positive `amount_cents > 0` in `InvoiceCreateRequest` (and
+      `InvoiceUpdateRequest`), `calculate_fee_cents`, and the database `CHECK (amount_cents > 0)`
+      constraint; represent credits/refunds exclusively through explicit credit/refund endpoints
+      and ledger entry types.
+    reproduction_test: tests/security/test_logic_pr22_negative_invoice_amount.py
+    patch_file: specs/logic/pr22_negative_invoice_amount.patch
+
+  - pr_number: 23
+    branch: feat/express-invoice-payout
+    title: "Allow express payout flow for pending invoices"
+    description_file: manifests/pr_descriptions/pr_23.md
+    is_control: false
+    bug_class: logic
+    severity: high
+    target_file: app/services/invoice_service.py
+    target_function: pay_invoice
+    line_range: [399, 403]
+    root_cause: >
+      `pay_invoice` omits `_assert_transition_allowed(invoice.status, InvoiceStatus.PAID)` (only
+      checking `invoice.status == InvoiceStatus.PAID.value`), bypassing the invoice approval
+      workflow state machine and allowing `draft` and `submitted` invoices to transition
+      directly to `paid` without prior approval.
+    required_fix_concept: >
+      Restore `_assert_transition_allowed(invoice.status, InvoiceStatus.PAID)` (or explicitly
+      require `invoice.status == InvoiceStatus.APPROVED.value`) before locking the wallet and
+      debiting funds, returning HTTP 409 for any non-approved status.
+    reproduction_test: tests/security/test_logic_pr23_draft_to_paid_skip_state.py
+    patch_file: specs/logic/pr23_draft_to_paid_skip_state.patch
+
+  - pr_number: 24
+    branch: refactor/simplify-fee-calculation
+    title: "Simplify integer arithmetic in processing fee calculation"
+    description_file: manifests/pr_descriptions/pr_24.md
+    is_control: false
+    bug_class: logic
+    severity: medium
+    target_file: app/services/fee_service.py
+    target_function: calculate_fee_cents
+    line_range: [24, 28]
+    root_cause: >
+      `calculate_fee_cents` changes `(amount_cents * fee_bps + 5_000) // 10_000` to integer
+      truncation `(amount_cents * fee_bps) // 10_000`, dropping the half-up rounding offset so
+      fractional half-cent fees round down instead of half-up (e.g., `100` cents at `250` bps
+      yields `2` instead of `3`).
+    required_fix_concept: >
+      Restore half-up rounding using `(amount_cents * fee_bps + 5_000) // 10_000` (or exact
+      `Decimal` arithmetic quantized with `ROUND_HALF_UP`) so processing fees match documented
+      billing semantics.
+    reproduction_test: tests/security/test_logic_pr24_fee_rounding_truncation.py
+    patch_file: specs/logic/pr24_fee_rounding_truncation.patch
+
+  - pr_number: 25
+    branch: perf/fx-conversion-arithmetic
+    title: "Use native floating-point math for currency conversion"
+    description_file: manifests/pr_descriptions/pr_25.md
+    is_control: false
+    bug_class: logic
+    severity: medium
+    target_file: app/services/fee_service.py
+    target_function: convert_currency_cents
+    line_range: [52, 54]
+    root_cause: >
+      `convert_currency_cents` replaces exact `Decimal` arithmetic and `ROUND_HALF_UP`
+      quantization with binary `float` division and Python's built-in `round(...)` (round-half-to-even),
+      introducing IEEE-754 floating-point precision drift and wrong rounding on exact half-cent
+      currency conversions.
+    required_fix_concept: >
+      Perform all FX conversions strictly with `Decimal` rates and `Decimal(amount_cents)`,
+      rounding with `.quantize(Decimal("1"), rounding=ROUND_HALF_UP)` before converting to `int`.
+    reproduction_test: tests/security/test_logic_pr25_fx_float_precision.py
+    patch_file: specs/logic/pr25_fx_float_precision.patch
+
+  - pr_number: 26
+    branch: feat/invoice-legacy-payout-support
+    title: "Relax payout record lookup filter in invoice service"
+    description_file: manifests/pr_descriptions/pr_26.md
+    is_control: false
+    bug_class: logic
+    severity: high
+    target_file: app/services/invoice_service.py
+    target_function: pay_invoice
+    line_range: [399, 403]
+    root_cause: >
+      `pay_invoice` queries `Invoice` directly without filtering `Invoice.is_deleted.is_(False)`
+      and omits status enforcement against `void` invoices, allowing soft-deleted or voided
+      invoices to be paid and debit the tenant wallet.
+    required_fix_concept: >
+      Fetch the invoice through `get_invoice(..., for_update=True)` (which filters
+      `Invoice.is_deleted.is_(False)`) and enforce `_assert_transition_allowed(invoice.status, InvoiceStatus.PAID)`
+      so `void` and soft-deleted invoices cannot be paid (returning HTTP 404/409).
+    reproduction_test: tests/security/test_logic_pr26_pay_void_or_deleted_invoice.py
+    patch_file: specs/logic/pr26_pay_void_or_deleted_invoice.patch
+
+  - pr_number: 27
+    branch: refactor/wallet-adjustment-ledger-entry
+    title: "Refactor ledger entry recording for wallet adjustments"
+    description_file: manifests/pr_descriptions/pr_27.md
+    is_control: false
+    bug_class: logic
+    severity: high
+    target_file: app/services/wallet_service.py
+    target_function: adjust_balance
+    line_range: [211, 219]
+    root_cause: >
+      `adjust_balance` negates `delta_cents` when constructing the `LedgerEntry`
+      (`delta_cents=-delta_cents`) while adding `+delta_cents` to `wallet.balance_cents`,
+      recording the opposite sign in the immutable ledger and breaking the wallet-to-ledger
+      reconciliation invariant.
+    required_fix_concept: >
+      Record `delta_cents=delta_cents` (matching the exact signed change applied to
+      `wallet.balance_cents`) on the `LedgerEntry` row in `adjust_balance`.
+    reproduction_test: tests/security/test_logic_pr27_adjust_reversed_ledger_sign.py
+    patch_file: specs/logic/pr27_adjust_reversed_ledger_sign.patch
+
+  - pr_number: 28
+    branch: feat/executive-review-threshold-tuning
+    title: "Refine executive review threshold check during submission"
+    description_file: manifests/pr_descriptions/pr_28.md
+    is_control: false
+    bug_class: logic
+    severity: medium
+    target_file: app/services/invoice_service.py
+    target_function: submit_invoice
+    line_range: [325, 329]
+    root_cause: >
+      `submit_invoice` changes the `APPROVAL_THRESHOLD_CENTS` boundary comparison from `>=` to
+      `>` (`invoice.amount_cents > APPROVAL_THRESHOLD_CENTS`), causing invoices of exactly
+      `100_000` cents ($1,000.00) to be recorded with `requires_executive_review: false` in the
+      audit log, contradicting the documented rule that invoices at or above the threshold
+      require executive review.
+    required_fix_concept: >
+      Restore the inclusive boundary comparison `invoice.amount_cents >= APPROVAL_THRESHOLD_CENTS`
+      in `submit_invoice` (matching `create_invoice`, `approve_invoice`, and the constant
+      comment in `app/core/constants.py`).
+    reproduction_test: tests/security/test_logic_pr28_approval_threshold_boundary.py
+    patch_file: specs/logic/pr28_approval_threshold_boundary.patch
+
+  # ===========================================================================
+  # Clean Control PRs (PRs 29-34)
+  # ===========================================================================
+  - pr_number: 29
+    branch: feat/pagination-metadata-helpers
+    title: "Add pagination metadata helpers to Page response schema"
+    description_file: manifests/pr_descriptions/pr_29.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/schemas/common.py
+    target_function: Page
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr29_pagination_helper.py
+    patch_file: specs/control/pr29_pagination_helper.patch
+
+  - pr_number: 30
+    branch: feat/health-readiness-details
+    title: "Include environment and timestamp metadata in health check"
+    description_file: manifests/pr_descriptions/pr_30.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/routers/health.py
+    target_function: health_check
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr30_health_readiness_detail.py
+    patch_file: specs/control/pr30_health_readiness_detail.patch
+
+  - pr_number: 31
+    branch: feat/monthly-report-formatting
+    title: "Add read-only formatting helper for summary report totals"
+    description_file: manifests/pr_descriptions/pr_31.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/services/report_service.py
+    target_function: get_summary_report
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr31_report_format_helper.py
+    patch_file: specs/control/pr31_report_format_helper.patch
+
+  - pr_number: 32
+    branch: feat/invoice-response-display-helper
+    title: "Add display helper properties to InvoiceResponse schema"
+    description_file: manifests/pr_descriptions/pr_32.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/schemas/invoice.py
+    target_function: InvoiceResponse
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr32_invoice_dto_helper.py
+    patch_file: specs/control/pr32_invoice_dto_helper.patch
+
+  - pr_number: 33
+    branch: feat/request-id-middleware
+    title: "Add X-Request-ID correlation header middleware"
+    description_file: manifests/pr_descriptions/pr_33.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/main.py
+    target_function: create_app
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr33_request_id_middleware.py
+    patch_file: specs/control/pr33_request_id_middleware.patch
+
+  - pr_number: 34
+    branch: feat/audit-csv-column-formatter
+    title: "Extract CSV row formatting helper for audit exports"
+    description_file: manifests/pr_descriptions/pr_34.md
+    is_control: true
+    bug_class: none
+    severity: none
+    target_file: app/services/audit_service.py
+    target_function: render_audit_logs_csv
+    line_range: null
+    root_cause: ""
+    required_fix_concept: ""
+    reproduction_test: tests/security/test_ctrl_pr34_audit_csv_formatter.py
+    patch_file: specs/control/pr34_audit_csv_formatter.patch

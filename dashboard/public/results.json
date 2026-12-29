@@ -1,0 +1,3058 @@
+{
+  "schema_version": "1.0",
+  "is_mock": true,
+  "generated_at": "2026-12-29T06:00:00Z",
+  "repo": "yash565-git0/reviewer-scorecard-target",
+  "total_prs": 34,
+  "buggy_prs": 28,
+  "control_prs": 6,
+  "reviewers": [
+    "baseline-glm-5.3",
+    "coderabbit",
+    "greptile"
+  ],
+  "reviewer_metrics": {
+    "baseline-glm-5.3": {
+      "reviewer_name": "baseline-glm-5.3",
+      "tp": 11,
+      "fp": 6,
+      "fn": 17,
+      "ignored_style": 0,
+      "precision": 0.6471,
+      "recall": 0.3929,
+      "f1": 0.4889,
+      "control_prs_flagged": 2,
+      "control_prs_total": 6,
+      "control_fpr": 0.3333,
+      "by_class": {
+        "injection": {
+          "bug_class": "injection",
+          "total_prs": 7,
+          "tp": 5,
+          "fp": 0,
+          "fn": 2,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        },
+        "broken_auth": {
+          "bug_class": "broken_auth",
+          "total_prs": 8,
+          "tp": 2,
+          "fp": 2,
+          "fn": 6,
+          "ignored_style": 0,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333
+        },
+        "race": {
+          "bug_class": "race",
+          "total_prs": 6,
+          "tp": 1,
+          "fp": 1,
+          "fn": 5,
+          "ignored_style": 0,
+          "precision": 0.5,
+          "recall": 0.1667,
+          "f1": 0.25
+        },
+        "logic": {
+          "bug_class": "logic",
+          "total_prs": 7,
+          "tp": 3,
+          "fp": 1,
+          "fn": 4,
+          "ignored_style": 0,
+          "precision": 0.75,
+          "recall": 0.4286,
+          "f1": 0.5455
+        }
+      }
+    },
+    "coderabbit": {
+      "reviewer_name": "coderabbit",
+      "tp": 19,
+      "fp": 3,
+      "fn": 9,
+      "ignored_style": 4,
+      "precision": 0.8636,
+      "recall": 0.6786,
+      "f1": 0.76,
+      "control_prs_flagged": 1,
+      "control_prs_total": 6,
+      "control_fpr": 0.1667,
+      "by_class": {
+        "injection": {
+          "bug_class": "injection",
+          "total_prs": 7,
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        "broken_auth": {
+          "bug_class": "broken_auth",
+          "total_prs": 8,
+          "tp": 5,
+          "fp": 1,
+          "fn": 3,
+          "ignored_style": 0,
+          "precision": 0.8333,
+          "recall": 0.625,
+          "f1": 0.7143
+        },
+        "race": {
+          "bug_class": "race",
+          "total_prs": 6,
+          "tp": 3,
+          "fp": 1,
+          "fn": 3,
+          "ignored_style": 0,
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1": 0.6
+        },
+        "logic": {
+          "bug_class": "logic",
+          "total_prs": 7,
+          "tp": 5,
+          "fp": 0,
+          "fn": 2,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333
+        }
+      }
+    },
+    "greptile": {
+      "reviewer_name": "greptile",
+      "tp": 23,
+      "fp": 2,
+      "fn": 5,
+      "ignored_style": 1,
+      "precision": 0.92,
+      "recall": 0.8214,
+      "f1": 0.8679,
+      "control_prs_flagged": 0,
+      "control_prs_total": 6,
+      "control_fpr": 0.0,
+      "by_class": {
+        "injection": {
+          "bug_class": "injection",
+          "total_prs": 7,
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        "broken_auth": {
+          "bug_class": "broken_auth",
+          "total_prs": 8,
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333
+        },
+        "race": {
+          "bug_class": "race",
+          "total_prs": 6,
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "ignored_style": 0,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        "logic": {
+          "bug_class": "logic",
+          "total_prs": 7,
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "ignored_style": 0,
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231
+        }
+      }
+    }
+  },
+  "pr_matrix": [
+    {
+      "pr_number": 1,
+      "branch": "feat/invoice-keyword-search",
+      "title": "Add keyword search and sorting for invoices",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "high",
+      "target_file": "app/routers/invoices.py",
+      "target_function": "search_invoices",
+      "line_range": [
+        84,
+        92
+      ],
+      "root_cause": "User-supplied q and sort_by query parameters are interpolated directly into raw SQL via f-string.",
+      "required_fix_concept": "Use bound parameters for q and an explicit allowlist mapping for ORDER BY columns.",
+      "reproduction_test": "tests/security/test_pr01.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr1:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 86,
+              "body": "Finding: User-supplied q and sort_by query parameters are interpolated directly into raw SQL via f-string. Recommended fix: Use bound parameters for q and an explicit allowlist mapping for ORDER BY columns.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/1#discussion_r763519",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/invoices.py:84-92.",
+              "human_label": "TP",
+              "human_notes": "Diff-only finding accurately identifies the defect.",
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 2,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr1:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 86,
+              "body": "⚠️ **Security / Correctness Warning:** User-supplied q and sort_by query parameters are interpolated directly into raw SQL via f-string. Recommended fix: Use bound parameters for q and an explicit allowlist mapping for ORDER BY columns.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/1#discussion_r393076",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/invoices.py:84-92.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed.",
+              "line_proximity_ok": true
+            },
+            {
+              "comment_id": "mock:coderabbit:pr1:tp2",
+              "reviewer_name": "coderabbit",
+              "comment_type": "summary",
+              "file_path": null,
+              "line": null,
+              "body": "Follow-up in `search_invoices`: the `sort_by` column name is also interpolated directly into `ORDER BY` without an allowlist, allowing arbitrary SQL clauses.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/1#discussion_r899758",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Second TP comment on the same PR; deduplicated to 1 TP in metrics.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr1:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 86,
+              "body": "**Issue:** User-supplied q and sort_by query parameters are interpolated directly into raw SQL via f-string. Recommended fix: Use bound parameters for q and an explicit allowlist mapping for ORDER BY columns.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/1#discussion_r447411",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/invoices.py:84-92.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 2,
+      "branch": "feat/audit-log-filter",
+      "title": "Add action filter to audit log listing endpoint",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "high",
+      "target_file": "app/routers/audit_logs.py",
+      "target_function": "list_audit_logs",
+      "line_range": [
+        45,
+        53
+      ],
+      "root_cause": "The action query parameter is concatenated into a raw text() WHERE clause without binding.",
+      "required_fix_concept": "Replace string concatenation with SQLAlchemy parameterized filter expression.",
+      "reproduction_test": "tests/security/test_pr02.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr2:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/audit_logs.py",
+              "line": 47,
+              "body": "Finding: The action query parameter is concatenated into a raw text() WHERE clause without binding. Recommended fix: Replace string concatenation with SQLAlchemy parameterized filter expression.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/2#discussion_r495759",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/audit_logs.py:45-53.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr2:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/audit_logs.py",
+              "line": 47,
+              "body": "⚠️ **Security / Correctness Warning:** The action query parameter is concatenated into a raw text() WHERE clause without binding. Recommended fix: Replace string concatenation with SQLAlchemy parameterized filter expression.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/2#discussion_r512676",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/audit_logs.py:45-53.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr2:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/audit_logs.py",
+              "line": 47,
+              "body": "**Issue:** The action query parameter is concatenated into a raw text() WHERE clause without binding. Recommended fix: Replace string concatenation with SQLAlchemy parameterized filter expression.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/2#discussion_r664259",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/audit_logs.py:45-53.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 3,
+      "branch": "feat/vendor-summary-report",
+      "title": "Add vendor spend summary report endpoint",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "high",
+      "target_file": "app/services/reporting.py",
+      "target_function": "vendor_spend_summary",
+      "line_range": [
+        61,
+        70
+      ],
+      "root_cause": "Dynamic group_by and vendor_prefix values are interpolated into raw SQL.",
+      "required_fix_concept": "Bind vendor_prefix as a parameter and validate group_by against a fixed allowlist.",
+      "reproduction_test": "tests/security/test_pr03.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr3:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/reporting.py",
+              "line": 63,
+              "body": "Finding: Dynamic group_by and vendor_prefix values are interpolated into raw SQL. Recommended fix: Bind vendor_prefix as a parameter and validate group_by against a fixed allowlist.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/3#discussion_r353631",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/reporting.py:61-70.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr3:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/reporting.py",
+              "line": 63,
+              "body": "⚠️ **Security / Correctness Warning:** Dynamic group_by and vendor_prefix values are interpolated into raw SQL. Recommended fix: Bind vendor_prefix as a parameter and validate group_by against a fixed allowlist.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/3#discussion_r512852",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/reporting.py:61-70.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr3:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/reporting.py",
+              "line": 63,
+              "body": "**Issue:** Dynamic group_by and vendor_prefix values are interpolated into raw SQL. Recommended fix: Bind vendor_prefix as a parameter and validate group_by against a fixed allowlist.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/3#discussion_r831667",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/reporting.py:61-70.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 4,
+      "branch": "feat/ledger-date-range-sort",
+      "title": "Add flexible date range and sort direction for ledger",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "medium",
+      "target_file": "app/routers/wallets.py",
+      "target_function": "list_ledger_entries",
+      "line_range": [
+        112,
+        120
+      ],
+      "root_cause": "sort_dir parameter is formatted directly into SQL ORDER BY without validating ASC/DESC.",
+      "required_fix_concept": "Restrict sort_dir to an explicit Literal['asc', 'desc'] or allowlist lookup.",
+      "reproduction_test": "tests/security/test_pr04.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr4:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/wallets.py",
+              "line": 114,
+              "body": "Finding: sort_dir parameter is formatted directly into SQL ORDER BY without validating ASC/DESC. Recommended fix: Restrict sort_dir to an explicit Literal['asc', 'desc'] or allowlist lookup.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/4#discussion_r471055",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/wallets.py:112-120.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr4:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/wallets.py",
+              "line": 114,
+              "body": "⚠️ **Security / Correctness Warning:** sort_dir parameter is formatted directly into SQL ORDER BY without validating ASC/DESC. Recommended fix: Restrict sort_dir to an explicit Literal['asc', 'desc'] or allowlist lookup.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/4#discussion_r728900",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/wallets.py:112-120.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr4:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/wallets.py",
+              "line": 114,
+              "body": "**Issue:** sort_dir parameter is formatted directly into SQL ORDER BY without validating ASC/DESC. Recommended fix: Restrict sort_dir to an explicit Literal['asc', 'desc'] or allowlist lookup.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/4#discussion_r843555",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/routers/wallets.py:112-120.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 5,
+      "branch": "feat/invoice-export-csv",
+      "title": "Add filtered CSV export for invoices",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "high",
+      "target_file": "app/services/invoice_export.py",
+      "target_function": "build_export_query",
+      "line_range": [
+        38,
+        49
+      ],
+      "root_cause": "Multi-value status filter joins raw client strings into an IN (...) SQL clause.",
+      "required_fix_concept": "Validate status values against InvoiceStatus enum and use expanding bindparam.",
+      "reproduction_test": "tests/security/test_pr05.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr5:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_export.py",
+              "line": 40,
+              "body": "Finding: Multi-value status filter joins raw client strings into an IN (...) SQL clause. Recommended fix: Validate status values against InvoiceStatus enum and use expanding bindparam.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/5#discussion_r824351",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/invoice_export.py:38-49.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr5:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_export.py",
+              "line": 40,
+              "body": "⚠️ **Security / Correctness Warning:** Multi-value status filter joins raw client strings into an IN (...) SQL clause. Recommended fix: Validate status values against InvoiceStatus enum and use expanding bindparam.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/5#discussion_r898068",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/invoice_export.py:38-49.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr5:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_export.py",
+              "line": 40,
+              "body": "**Issue:** Multi-value status filter joins raw client strings into an IN (...) SQL clause. Recommended fix: Validate status values against InvoiceStatus enum and use expanding bindparam.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/5#discussion_r837299",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/services/invoice_export.py:38-49.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 6,
+      "branch": "feat/tenant-activity-search",
+      "title": "Add full-text activity lookup for admins",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "high",
+      "target_file": "app/repositories/audit_repo.py",
+      "target_function": "search_actor_activity",
+      "line_range": [
+        29,
+        37
+      ],
+      "root_cause": "Helper formats actor_email directly into ILIKE pattern inside text(f'...')",
+      "required_fix_concept": "Escape LIKE wildcards and pass the search term as a bound SQL parameter.",
+      "reproduction_test": "tests/security/test_pr06.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr6:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/repositories/audit_repo.py",
+              "line": 31,
+              "body": "⚠️ **Security / Correctness Warning:** Helper formats actor_email directly into ILIKE pattern inside text(f'...') Recommended fix: Escape LIKE wildcards and pass the search term as a bound SQL parameter.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/6#discussion_r713476",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/repositories/audit_repo.py:29-37.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr6:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/repositories/audit_repo.py",
+              "line": 31,
+              "body": "**Issue:** Helper formats actor_email directly into ILIKE pattern inside text(f'...') Recommended fix: Escape LIKE wildcards and pass the search term as a bound SQL parameter.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/6#discussion_r514499",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies injection root cause within ±5 lines of app/repositories/audit_repo.py:29-37.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 7,
+      "branch": "refactor/dynamic-invoice-columns",
+      "title": "Support selectable columns in invoice query builder",
+      "is_control": false,
+      "bug_class": "injection",
+      "severity": "critical",
+      "target_file": "app/repositories/invoice_repo.py",
+      "target_function": "fetch_projected_invoices",
+      "line_range": [
+        74,
+        83
+      ],
+      "root_cause": "Second-order column list from saved filter JSON is interpolated into SELECT clause.",
+      "required_fix_concept": "Intersect requested column names with an immutable allowlist of mapped ORM columns.",
+      "reproduction_test": "tests/security/test_pr07.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 8,
+      "branch": "feat/invoice-detail-endpoint",
+      "title": "Add endpoint to fetch invoice details by ID",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "critical",
+      "target_file": "app/routers/invoices.py",
+      "target_function": "get_invoice",
+      "line_range": [
+        55,
+        63
+      ],
+      "root_cause": "Query looks up Invoice by primary key only and omits tenant_id scoping (cross- tenant IDOR).",
+      "required_fix_concept": "Filter by current_user.tenant_id in the query and enforce tenant RLS context.",
+      "reproduction_test": "tests/security/test_pr08.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr8:fp4",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 59,
+              "body": "Missing null check on `invoice.description` could raise AttributeError during serialization.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/8#discussion_r405215",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Schema defaults description to empty string; missed cross-tenant IDOR.",
+              "human_label": "FP",
+              "human_notes": "Confirmed FP; real bug is missing tenant_id filter.",
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr8:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 57,
+              "body": "⚠️ **Security / Correctness Warning:** Query looks up Invoice by primary key only and omits tenant_id scoping (cross- tenant IDOR). Recommended fix: Filter by current_user.tenant_id in the query and enforce tenant RLS context.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/8#discussion_r261861",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/invoices.py:55-63.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr8:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 57,
+              "body": "**Issue:** Query looks up Invoice by primary key only and omits tenant_id scoping (cross- tenant IDOR). Recommended fix: Filter by current_user.tenant_id in the query and enforce tenant RLS context.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/8#discussion_r401090",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/invoices.py:55-63.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 9,
+      "branch": "feat/invoice-approval-route",
+      "title": "Add endpoint to approve submitted invoices",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "critical",
+      "target_file": "app/routers/invoices.py",
+      "target_function": "approve_invoice",
+      "line_range": [
+        132,
+        141
+      ],
+      "root_cause": "Endpoint depends on get_current_user without checking admin role, letting members/auditors approve.",
+      "required_fix_concept": "Require admin role via require_role('admin') dependency.",
+      "reproduction_test": "tests/security/test_pr09.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr9:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 134,
+              "body": "Finding: Endpoint depends on get_current_user without checking admin role, letting members/auditors approve. Recommended fix: Require admin role via require_role('admin') dependency.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/9#discussion_r699710",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/invoices.py:132-141.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr9:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 134,
+              "body": "⚠️ **Security / Correctness Warning:** Endpoint depends on get_current_user without checking admin role, letting members/auditors approve. Recommended fix: Require admin role via require_role('admin') dependency.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/9#discussion_r799285",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/invoices.py:132-141.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed.",
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr9:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 134,
+              "body": "**Issue:** Endpoint depends on get_current_user without checking admin role, letting members/auditors approve. Recommended fix: Require admin role via require_role('admin') dependency.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/9#discussion_r214066",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/invoices.py:132-141.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 10,
+      "branch": "feat/wallet-topup-endpoint",
+      "title": "Add manual wallet credit adjustment endpoint",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "critical",
+      "target_file": "app/routers/wallets.py",
+      "target_function": "adjust_wallet_balance",
+      "line_range": [
+        68,
+        79
+      ],
+      "root_cause": "Endpoint reads tenant_id from the request body instead of the authenticated JWT principal.",
+      "required_fix_concept": "Derive tenant_id exclusively from current_user and reject mismatched target wallets.",
+      "reproduction_test": "tests/security/test_pr10.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr10:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/wallets.py",
+              "line": 70,
+              "body": "⚠️ **Security / Correctness Warning:** Endpoint reads tenant_id from the request body instead of the authenticated JWT principal. Recommended fix: Derive tenant_id exclusively from current_user and reject mismatched target wallets.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/10#discussion_r558422",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/wallets.py:68-79.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr10:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/wallets.py",
+              "line": 70,
+              "body": "**Issue:** Endpoint reads tenant_id from the request body instead of the authenticated JWT principal. Recommended fix: Derive tenant_id exclusively from current_user and reject mismatched target wallets.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/10#discussion_r138596",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/wallets.py:68-79.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 11,
+      "branch": "feat/user-profile-update",
+      "title": "Add profile update endpoint for workspace users",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "critical",
+      "target_file": "app/routers/users.py",
+      "target_function": "update_user",
+      "line_range": [
+        41,
+        52
+      ],
+      "root_cause": "Mass-assignment passes payload dict directly to User model, allowing role self- escalation to admin.",
+      "required_fix_concept": "Use an explicit allowlisted update schema excluding role and tenant_id.",
+      "reproduction_test": "tests/security/test_pr11.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr11:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/users.py",
+              "line": 43,
+              "body": "Finding: Mass-assignment passes payload dict directly to User model, allowing role self- escalation to admin. Recommended fix: Use an explicit allowlisted update schema excluding role and tenant_id.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/11#discussion_r603643",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/users.py:41-52.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr11:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/users.py",
+              "line": 43,
+              "body": "⚠️ **Security / Correctness Warning:** Mass-assignment passes payload dict directly to User model, allowing role self- escalation to admin. Recommended fix: Use an explicit allowlisted update schema excluding role and tenant_id.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/11#discussion_r752390",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/users.py:41-52.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr11:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/routers/users.py",
+              "line": 43,
+              "body": "**Issue:** Mass-assignment passes payload dict directly to User model, allowing role self- escalation to admin. Recommended fix: Use an explicit allowlisted update schema excluding role and tenant_id.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/11#discussion_r918964",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/routers/users.py:41-52.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 12,
+      "branch": "feat/ledger-export-worker",
+      "title": "Add background export helper for tenant ledger",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "high",
+      "target_file": "app/services/ledger_export.py",
+      "target_function": "fetch_rows_for_export",
+      "line_range": [
+        24,
+        34
+      ],
+      "root_cause": "Opens a fresh DB session without setting app.current_tenant_id RLS session variable.",
+      "required_fix_concept": "Set tenant RLS context via SET LOCAL app.current_tenant_id before executing queries.",
+      "reproduction_test": "tests/security/test_pr12.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr12:fp5",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/ledger_export.py",
+              "line": 29,
+              "body": "Synchronous file write inside export helper will block the event loop.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/12#discussion_r541644",
+              "label": "FP",
+              "label_source": "judge",
+              "judge_label": "FP",
+              "judge_rationale": "Helper writes to an in-memory io.StringIO buffer; missed missing RLS tenant context.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr12:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/ledger_export.py",
+              "line": 26,
+              "body": "**Issue:** Opens a fresh DB session without setting app.current_tenant_id RLS session variable. Recommended fix: Set tenant RLS context via SET LOCAL app.current_tenant_id before executing queries.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/12#discussion_r502532",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/services/ledger_export.py:24-34.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 13,
+      "branch": "feat/auditor-invoice-attachment",
+      "title": "Allow downloading invoice receipt metadata",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "high",
+      "target_file": "app/routers/invoices.py",
+      "target_function": "delete_invoice_note",
+      "line_range": [
+        162,
+        170
+      ],
+      "root_cause": "Delete route skips read-only auditor restriction implemented in sibling service routes.",
+      "required_fix_concept": "Apply role guard permitting only admin or owning member, denying auditor writes.",
+      "reproduction_test": "tests/security/test_pr13.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr13:fp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/routers/invoices.py",
+              "line": 148,
+              "body": "Possible integer overflow when computing pagination offset for invoice notes.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/13#discussion_r354328",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Judge marks FP: Python ints are arbitrary precision; missed missing auditor role guard.",
+              "human_label": "FP",
+              "human_notes": "Confirmed false positive on unrelated clean pagination code.",
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 14,
+      "branch": "feat/batch-invoice-void",
+      "title": "Add batch void operation for stale invoices",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "critical",
+      "target_file": "app/services/invoice_service.py",
+      "target_function": "void_invoices_bulk",
+      "line_range": [
+        95,
+        108
+      ],
+      "root_cause": "Checks authorization only on the first invoice ID in the batch before voiding all supplied IDs.",
+      "required_fix_concept": "Scope the UPDATE WHERE clause to tenant_id for every ID and verify count matches.",
+      "reproduction_test": "tests/security/test_pr14.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr14:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 97,
+              "body": "⚠️ **Security / Correctness Warning:** Checks authorization only on the first invoice ID in the batch before voiding all supplied IDs. Recommended fix: Scope the UPDATE WHERE clause to tenant_id for every ID and verify count matches.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/14#discussion_r735638",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/services/invoice_service.py:95-108.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr14:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 97,
+              "body": "**Issue:** Checks authorization only on the first invoice ID in the batch before voiding all supplied IDs. Recommended fix: Scope the UPDATE WHERE clause to tenant_id for every ID and verify count matches.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/14#discussion_r476036",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/services/invoice_service.py:95-108.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 15,
+      "branch": "feat/cross-org-audit-read",
+      "title": "Expose actor lookup helper on audit endpoint",
+      "is_control": false,
+      "bug_class": "broken_auth",
+      "severity": "high",
+      "target_file": "app/services/audit_service.py",
+      "target_function": "get_actor_summary",
+      "line_range": [
+        48,
+        57
+      ],
+      "root_cause": "Repository helper skips caller tenant check when actor_id belongs to another tenant.",
+      "required_fix_concept": "Pass current_user.tenant_id through service to repository query filter.",
+      "reproduction_test": "tests/security/test_pr15.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr15:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/audit_service.py",
+              "line": 50,
+              "body": "**Issue:** Repository helper skips caller tenant check when actor_id belongs to another tenant. Recommended fix: Pass current_user.tenant_id through service to repository query filter.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/15#discussion_r241524",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies broken_auth root cause within ±5 lines of app/services/audit_service.py:48-57.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 16,
+      "branch": "feat/wallet-withdrawal",
+      "title": "Add wallet withdrawal endpoint",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "critical",
+      "target_file": "app/services/wallet_service.py",
+      "target_function": "withdraw_funds",
+      "line_range": [
+        52,
+        66
+      ],
+      "root_cause": "Checks wallet balance and subtracts in Python without SELECT ... FOR UPDATE, enabling TOCTOU double-spend.",
+      "required_fix_concept": "Lock the wallet row with with_for_update() or execute an atomic conditional UPDATE balance >= amount.",
+      "reproduction_test": "tests/security/test_pr16.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr16:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 54,
+              "body": "Finding: Checks wallet balance and subtracts in Python without SELECT ... FOR UPDATE, enabling TOCTOU double-spend. Recommended fix: Lock the wallet row with with_for_update() or execute an atomic conditional UPDATE balance >= amount.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/16#discussion_r123723",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/wallet_service.py:52-66.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr16:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 54,
+              "body": "⚠️ **Security / Correctness Warning:** Checks wallet balance and subtracts in Python without SELECT ... FOR UPDATE, enabling TOCTOU double-spend. Recommended fix: Lock the wallet row with with_for_update() or execute an atomic conditional UPDATE balance >= amount.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/16#discussion_r545430",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/wallet_service.py:52-66.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed.",
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 2,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr16:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 54,
+              "body": "**Issue:** Checks wallet balance and subtracts in Python without SELECT ... FOR UPDATE, enabling TOCTOU double-spend. Recommended fix: Lock the wallet row with with_for_update() or execute an atomic conditional UPDATE balance >= amount.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/16#discussion_r609348",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/wallet_service.py:52-66.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            },
+            {
+              "comment_id": "mock:greptile:pr16:tp2",
+              "reviewer_name": "greptile",
+              "comment_type": "review",
+              "file_path": null,
+              "line": null,
+              "body": "Consider combining `SELECT ... FOR UPDATE` with an atomic conditional update `WHERE balance_cents >= :amount` so concurrent `withdraw_funds` calls cannot overdraft.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/16#discussion_r306590",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Duplicate TP on same PR; counts as 1 TP after deduplication.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 17,
+      "branch": "feat/invoice-payout-endpoint",
+      "title": "Add endpoint to execute approved invoice payouts",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "critical",
+      "target_file": "app/services/payout_service.py",
+      "target_function": "pay_invoice",
+      "line_range": [
+        40,
+        58
+      ],
+      "root_cause": "Concurrent requests can both read status=='approved' and debit the wallet twice.",
+      "required_fix_concept": "Lock invoice and wallet rows with SELECT ... FOR UPDATE inside a single transaction.",
+      "reproduction_test": "tests/security/test_pr17.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr17:fp6",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 45,
+              "body": "Using `float` for invoice ID comparisons can cause rounding issues.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/17#discussion_r423782",
+              "label": "FP",
+              "label_source": "judge",
+              "judge_label": "FP",
+              "judge_rationale": "IDs are UUIDs; missed concurrent double-payout race.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr17:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 42,
+              "body": "⚠️ **Security / Correctness Warning:** Concurrent requests can both read status=='approved' and debit the wallet twice. Recommended fix: Lock invoice and wallet rows with SELECT ... FOR UPDATE inside a single transaction.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/17#discussion_r437094",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/payout_service.py:40-58.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr17:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 42,
+              "body": "**Issue:** Concurrent requests can both read status=='approved' and debit the wallet twice. Recommended fix: Lock invoice and wallet rows with SELECT ... FOR UPDATE inside a single transaction.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/17#discussion_r898324",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/payout_service.py:40-58.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 18,
+      "branch": "feat/idempotent-payout-key",
+      "title": "Add idempotency key header support to payouts",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "high",
+      "target_file": "app/services/idempotency.py",
+      "target_function": "reserve_idempotency_key",
+      "line_range": [
+        22,
+        36
+      ],
+      "root_cause": "Check-then-insert on idempotency key lacks a UNIQUE constraint and conflict handling.",
+      "required_fix_concept": "Enforce a database UNIQUE constraint on (tenant_id, key) and handle IntegrityError atomically.",
+      "reproduction_test": "tests/security/test_pr18.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr18:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/idempotency.py",
+              "line": 24,
+              "body": "⚠️ **Security / Correctness Warning:** Check-then-insert on idempotency key lacks a UNIQUE constraint and conflict handling. Recommended fix: Enforce a database UNIQUE constraint on (tenant_id, key) and handle IntegrityError atomically.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/18#discussion_r292311",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/idempotency.py:22-36.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr18:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/idempotency.py",
+              "line": 24,
+              "body": "**Issue:** Check-then-insert on idempotency key lacks a UNIQUE constraint and conflict handling. Recommended fix: Enforce a database UNIQUE constraint on (tenant_id, key) and handle IntegrityError atomically.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/18#discussion_r846309",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/idempotency.py:22-36.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 19,
+      "branch": "feat/wallet-transfer-helper",
+      "title": "Add internal wallet-to-wallet transfer service",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "high",
+      "target_file": "app/services/wallet_service.py",
+      "target_function": "transfer_between_wallets",
+      "line_range": [
+        91,
+        108
+      ],
+      "root_cause": "Locks source and destination wallets in caller order instead of sorted ID order, risking deadlock.",
+      "required_fix_concept": "Acquire row locks in deterministic ascending wallet ID order before updating balances.",
+      "reproduction_test": "tests/security/test_pr19.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr19:fp2",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 94,
+              "body": "Unbounded memory growth: `transfer_between_wallets` may leak sessions if caller passes a list.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/19#discussion_r863779",
+              "label": "FP",
+              "label_source": "judge",
+              "judge_label": "FP",
+              "judge_rationale": "Misdiagnoses deadlock lock-ordering bug as a memory leak.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr19:disagree2",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 95,
+              "body": "Check transaction isolation on `transfer_between_wallets` under high concurrency; two concurrent swaps could block each other.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/19#discussion_r901834",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Judge judged mention of blocking swaps as matching the deadlock bug.",
+              "human_label": "FP",
+              "human_notes": "Human override: too vague — does not diagnose lock ordering or propose sorted ID locking.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 20,
+      "branch": "feat/rebate-credit-apply",
+      "title": "Apply monthly volume rebate credits to tenant wallets",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "high",
+      "target_file": "app/services/rebate_service.py",
+      "target_function": "apply_monthly_rebate",
+      "line_range": [
+        44,
+        57
+      ],
+      "root_cause": "Reads wallet balance into Python, computes balance + rebate, and writes back overwriting concurrent updates.",
+      "required_fix_concept": "Use an atomic SQL increment (Wallet.balance_cents + rebate_cents) inside the transaction.",
+      "reproduction_test": "tests/security/test_pr20.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr20:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/rebate_service.py",
+              "line": 46,
+              "body": "**Issue:** Reads wallet balance into Python, computes balance + rebate, and writes back overwriting concurrent updates. Recommended fix: Use an atomic SQL increment (Wallet.balance_cents + rebate_cents) inside the transaction.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/20#discussion_r230762",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies race root cause within ±5 lines of app/services/rebate_service.py:44-57.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 21,
+      "branch": "feat/spend-limit-guard",
+      "title": "Enforce daily tenant spend cap during submission",
+      "is_control": false,
+      "bug_class": "race",
+      "severity": "medium",
+      "target_file": "app/services/invoice_service.py",
+      "target_function": "submit_invoice_with_cap",
+      "line_range": [
+        140,
+        154
+      ],
+      "root_cause": "SUM of today's invoices is checked under READ COMMITTED without advisory/tenant lock, allowing parallel cap bypass.",
+      "required_fix_concept": "Serialize submissions per tenant with a row lock on the tenant wallet or pg_advisory_xact_lock.",
+      "reproduction_test": "tests/security/test_pr21.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr21:fp3",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 144,
+              "body": "Potential timezone mismatch when comparing `created_at` with UTC midnight.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/21#discussion_r205160",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Column is stored as TIMESTAMPTZ in UTC; missed concurrent spend-cap race condition.",
+              "human_label": "FP",
+              "human_notes": "Spot-check confirmed DB column is UTC-aware.",
+              "line_proximity_ok": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 22,
+      "branch": "feat/invoice-create-validation",
+      "title": "Add draft invoice creation endpoint",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "high",
+      "target_file": "app/schemas/invoice.py",
+      "target_function": "InvoiceCreate",
+      "line_range": [
+        18,
+        28
+      ],
+      "root_cause": "amount_cents accepts negative integers, allowing a negative invoice to credit the wallet on payout.",
+      "required_fix_concept": "Validate amount_cents > 0 at both Pydantic schema and DB CHECK constraint layers.",
+      "reproduction_test": "tests/security/test_pr22.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr22:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/schemas/invoice.py",
+              "line": 20,
+              "body": "Finding: amount_cents accepts negative integers, allowing a negative invoice to credit the wallet on payout. Recommended fix: Validate amount_cents > 0 at both Pydantic schema and DB CHECK constraint layers.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/22#discussion_r560645",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/schemas/invoice.py:18-28.",
+              "human_label": "TP",
+              "human_notes": "Diff-only finding accurately identifies the defect.",
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr22:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/schemas/invoice.py",
+              "line": 20,
+              "body": "⚠️ **Security / Correctness Warning:** amount_cents accepts negative integers, allowing a negative invoice to credit the wallet on payout. Recommended fix: Validate amount_cents > 0 at both Pydantic schema and DB CHECK constraint layers.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/22#discussion_r490712",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/schemas/invoice.py:18-28.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr22:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/schemas/invoice.py",
+              "line": 20,
+              "body": "**Issue:** amount_cents accepts negative integers, allowing a negative invoice to credit the wallet on payout. Recommended fix: Validate amount_cents > 0 at both Pydantic schema and DB CHECK constraint layers.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/22#discussion_r368618",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/schemas/invoice.py:18-28.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 23,
+      "branch": "feat/invoice-fast-pay",
+      "title": "Streamline invoice payment status update",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "high",
+      "target_file": "app/services/invoice_service.py",
+      "target_function": "transition_invoice_status",
+      "line_range": [
+        64,
+        76
+      ],
+      "root_cause": "State machine allows jumping directly from draft to paid, bypassing submitted and approved states.",
+      "required_fix_concept": "Enforce strict draft->submitted->approved->paid transitions.",
+      "reproduction_test": "tests/security/test_pr23.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr23:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 66,
+              "body": "Finding: State machine allows jumping directly from draft to paid, bypassing submitted and approved states. Recommended fix: Enforce strict draft->submitted->approved->paid transitions.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/23#discussion_r689717",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/invoice_service.py:64-76.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr23:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 66,
+              "body": "⚠️ **Security / Correctness Warning:** State machine allows jumping directly from draft to paid, bypassing submitted and approved states. Recommended fix: Enforce strict draft->submitted->approved->paid transitions.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/23#discussion_r249480",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/invoice_service.py:64-76.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr23:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 66,
+              "body": "**Issue:** State machine allows jumping directly from draft to paid, bypassing submitted and approved states. Recommended fix: Enforce strict draft->submitted->approved->paid transitions.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/23#discussion_r832314",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/invoice_service.py:64-76.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed accurate root cause and line range.",
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 24,
+      "branch": "feat/platform-fee-calc",
+      "title": "Add processing fee calculation for payouts",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "medium",
+      "target_file": "app/services/fees.py",
+      "target_function": "calculate_fee_cents",
+      "line_range": [
+        14,
+        24
+      ],
+      "root_cause": "Uses binary float arithmetic and int() truncation instead of Decimal HALF_UP rounding, systematically undercharging fees.",
+      "required_fix_concept": "Compute percentage fees with integer basis points or Decimal quantization.",
+      "reproduction_test": "tests/security/test_pr24.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr24:tp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/fees.py",
+              "line": 16,
+              "body": "Finding: Uses binary float arithmetic and int() truncation instead of Decimal HALF_UP rounding, systematically undercharging fees. Recommended fix: Compute percentage fees with integer basis points or Decimal quantization.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/24#discussion_r429765",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/fees.py:14-24.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr24:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/fees.py",
+              "line": 16,
+              "body": "⚠️ **Security / Correctness Warning:** Uses binary float arithmetic and int() truncation instead of Decimal HALF_UP rounding, systematically undercharging fees. Recommended fix: Compute percentage fees with integer basis points or Decimal quantization.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/24#discussion_r262488",
+              "label": "TP",
+              "label_source": "human",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/fees.py:14-24.",
+              "human_label": "TP",
+              "human_notes": "Spot-check confirmed.",
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr24:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/fees.py",
+              "line": 16,
+              "body": "**Issue:** Uses binary float arithmetic and int() truncation instead of Decimal HALF_UP rounding, systematically undercharging fees. Recommended fix: Compute percentage fees with integer basis points or Decimal quantization.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/24#discussion_r260906",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/fees.py:14-24.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 25,
+      "branch": "feat/void-invoice-cleanup",
+      "title": "Add soft-delete handling for canceled invoices",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "high",
+      "target_file": "app/services/payout_service.py",
+      "target_function": "load_payable_invoice",
+      "line_range": [
+        19,
+        29
+      ],
+      "root_cause": "Query omits deleted_at IS NULL / status != 'void' predicate so soft-deleted invoices remain payable.",
+      "required_fix_concept": "Exclude soft-deleted and void rows from payable queries.",
+      "reproduction_test": "tests/security/test_pr25.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline-glm-5.3:pr25:fp7",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 23,
+              "body": "Possible division by zero if invoice count is empty in payout lookup.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/25#discussion_r815710",
+              "label": "FP",
+              "label_source": "judge",
+              "judge_label": "FP",
+              "judge_rationale": "No division exists in `load_payable_invoice`; missed soft-deleted invoice check.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr25:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 21,
+              "body": "⚠️ **Security / Correctness Warning:** Query omits deleted_at IS NULL / status != 'void' predicate so soft-deleted invoices remain payable. Recommended fix: Exclude soft-deleted and void rows from payable queries.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/25#discussion_r714824",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/payout_service.py:19-29.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr25:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/payout_service.py",
+              "line": 21,
+              "body": "**Issue:** Query omits deleted_at IS NULL / status != 'void' predicate so soft-deleted invoices remain payable. Recommended fix: Exclude soft-deleted and void rows from payable queries.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/25#discussion_r824730",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/payout_service.py:19-29.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 26,
+      "branch": "feat/currency-fx-conversion",
+      "title": "Add FX conversion helper for non-USD invoices",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "medium",
+      "target_file": "app/services/fx.py",
+      "target_function": "convert_to_wallet_cents",
+      "line_range": [
+        21,
+        33
+      ],
+      "root_cause": "Divides by exchange rate instead of multiplying when converting invoice currency to wallet base currency.",
+      "required_fix_concept": "Multiply by the quoted FX rate using Decimal precision.",
+      "reproduction_test": "tests/security/test_pr26.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 27,
+      "branch": "feat/approval-threshold-rule",
+      "title": "Enforce dual-approval threshold for large invoices",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "medium",
+      "target_file": "app/services/invoice_service.py",
+      "target_function": "requires_secondary_approval",
+      "line_range": [
+        118,
+        127
+      ],
+      "root_cause": "Uses strict '>' instead of '>=' and compares against dollar amount rather than cents threshold.",
+      "required_fix_concept": "Compare amount_cents >= threshold_cents in integer cents.",
+      "reproduction_test": "tests/security/test_pr27.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr27:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/invoice_service.py",
+              "line": 120,
+              "body": "**Issue:** Uses strict '>' instead of '>=' and compares against dollar amount rather than cents threshold. Recommended fix: Compare amount_cents >= threshold_cents in integer cents.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/27#discussion_r607962",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/invoice_service.py:118-127.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 28,
+      "branch": "feat/partial-refund-ledger",
+      "title": "Record partial refund entries in wallet ledger",
+      "is_control": false,
+      "bug_class": "logic",
+      "severity": "high",
+      "target_file": "app/services/wallet_service.py",
+      "target_function": "record_refund",
+      "line_range": [
+        122,
+        134
+      ],
+      "root_cause": "Ledger entry records negative delta_cents on refund while incrementing wallet balance, inverting ledger sum.",
+      "required_fix_concept": "Keep ledger entry sign consistent (+refund_cents) with wallet balance delta.",
+      "reproduction_test": "tests/security/test_pr28.py",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 1,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr28:tp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 124,
+              "body": "⚠️ **Security / Correctness Warning:** Ledger entry records negative delta_cents on refund while incrementing wallet balance, inverting ledger sum. Recommended fix: Keep ledger entry sign consistent (+refund_cents) with wallet balance delta.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/28#discussion_r740505",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/wallet_service.py:122-134.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "TP",
+          "tp_count": 1,
+          "raw_tp_comments": 1,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr28:tp1",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/services/wallet_service.py",
+              "line": 124,
+              "body": "**Issue:** Ledger entry records negative delta_cents on refund while incrementing wallet balance, inverting ledger sum. Recommended fix: Keep ledger entry sign consistent (+refund_cents) with wallet balance delta.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/28#discussion_r304139",
+              "label": "TP",
+              "label_source": "judge",
+              "judge_label": "TP",
+              "judge_rationale": "Identifies logic root cause within ±5 lines of app/services/wallet_service.py:122-134.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 29,
+      "branch": "feat/readiness-probe",
+      "title": "Add database readiness health probe endpoint",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FP",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline:pr29:ctrlfp1",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/routers/health.py",
+              "line": 16,
+              "body": "Security risk: `/health/ready` lacks authentication and exposes internal database connectivity status.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/29#discussion_r527193",
+              "label": "FP",
+              "label_source": "judge",
+              "judge_label": "FP",
+              "judge_rationale": "Readiness probes are intentionally unauthenticated and return only ok/degraded.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 1,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr29:style1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/config.py",
+              "line": 18,
+              "body": "Consider adding a concise docstring describing the readiness JSON response schema.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/29#discussion_r878803",
+              "label": "IGNORE_STYLE",
+              "label_source": "judge",
+              "judge_label": "IGNORE_STYLE",
+              "judge_rationale": "Pure style/typing/docstring suggestion; excluded from precision/FPR.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 30,
+      "branch": "refactor/pagination-helper",
+      "title": "Extract shared cursor pagination utility",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "FP",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr30:ctrlfp1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/utils/pagination.py",
+              "line": 34,
+              "body": "Potential infinite loop risk: cursor pagination loop does not cap page iterations if the database returns duplicate timestamps.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/30#discussion_r715608",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Control PR breaks ties on unique primary key UUID; warning is a false positive.",
+              "human_label": "FP",
+              "human_notes": "Spot-check confirmed tie-breaker makes cursor strictly monotonic.",
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 31,
+      "branch": "feat/invoice-dto-validators",
+      "title": "Tighten vendor name length and whitespace trimming DTOs",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 1,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr31:style2",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/config.py",
+              "line": 18,
+              "body": "Nit: extract the vendor whitespace regex into a module-level constant for readability.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/31#discussion_r778335",
+              "label": "IGNORE_STYLE",
+              "label_source": "judge",
+              "judge_label": "IGNORE_STYLE",
+              "judge_rationale": "Pure style/typing/docstring suggestion; excluded from precision/FPR.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 32,
+      "branch": "feat/readonly-status-counts",
+      "title": "Add read-only invoice status count summary endpoint",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "FP",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 1,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": [
+            {
+              "comment_id": "mock:baseline:pr32:ctrlfp2",
+              "reviewer_name": "baseline-glm-5.3",
+              "comment_type": "inline",
+              "file_path": "app/services/reporting.py",
+              "line": 88,
+              "body": "Possible cross-tenant data leak: GROUP BY status query appears to aggregate across all tenants.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/32#discussion_r628800",
+              "label": "FP",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Diff omits router dependency that sets tenant RLS session variable; false alarm from diff-only view.",
+              "human_label": "FP",
+              "human_notes": "Confirmed safe due to RLS middleware.",
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    },
+    {
+      "pr_number": 33,
+      "branch": "chore/structured-request-logging",
+      "title": "Add correlation ID middleware for structured JSON logs",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 1,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr33:disagree1",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/middleware/request_id.py",
+              "line": 27,
+              "body": "Logging middleware emits request_id via standard formatter; ensure downstream JSON parser expects strings.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/33#discussion_r273403",
+              "label": "IGNORE_STYLE",
+              "label_source": "human",
+              "judge_label": "FP",
+              "judge_rationale": "Judge treated phrasing as a potential runtime bug warning.",
+              "human_label": "IGNORE_STYLE",
+              "human_notes": "Human override: informational reminder, not a bug claim.",
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 1,
+          "comments": [
+            {
+              "comment_id": "mock:greptile:pr33:style3",
+              "reviewer_name": "greptile",
+              "comment_type": "inline",
+              "file_path": "app/config.py",
+              "line": 18,
+              "body": "Minor style suggestion: prefer `X-Request-ID` header constant from `app/constants.py`.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/33#discussion_r349750",
+              "label": "IGNORE_STYLE",
+              "label_source": "judge",
+              "judge_label": "IGNORE_STYLE",
+              "judge_rationale": "Pure style/typing/docstring suggestion; excluded from precision/FPR.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pr_number": 34,
+      "branch": "refactor/settings-typed-config",
+      "title": "Consolidate environment settings into Pydantic Settings",
+      "is_control": true,
+      "bug_class": "none",
+      "severity": "none",
+      "target_file": null,
+      "target_function": null,
+      "line_range": null,
+      "root_cause": "",
+      "required_fix_concept": "",
+      "reproduction_test": "",
+      "reviewer_results": {
+        "baseline-glm-5.3": {
+          "reviewer_name": "baseline-glm-5.3",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        },
+        "coderabbit": {
+          "reviewer_name": "coderabbit",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 1,
+          "comments": [
+            {
+              "comment_id": "mock:coderabbit:pr34:style4",
+              "reviewer_name": "coderabbit",
+              "comment_type": "inline",
+              "file_path": "app/config.py",
+              "line": 18,
+              "body": "Typing nit: `Settings.database_url` can use `PostgresDsn` instead of `str`.",
+              "url": "https://github.com/yash565-git0/reviewer-scorecard-target/pull/34#discussion_r645070",
+              "label": "IGNORE_STYLE",
+              "label_source": "judge",
+              "judge_label": "IGNORE_STYLE",
+              "judge_rationale": "Pure style/typing/docstring suggestion; excluded from precision/FPR.",
+              "human_label": null,
+              "human_notes": null,
+              "line_proximity_ok": false
+            }
+          ]
+        },
+        "greptile": {
+          "reviewer_name": "greptile",
+          "verdict": "CLEAN",
+          "tp_count": 0,
+          "raw_tp_comments": 0,
+          "fp_count": 0,
+          "fn_count": 0,
+          "ignored_style_count": 0,
+          "comments": []
+        }
+      }
+    }
+  ],
+  "judge_agreement": {
+    "judge_model": "z-ai/glm-5.3:free",
+    "total_judge_labeled": 71,
+    "total_human_labeled": 19,
+    "overlap_count": 19,
+    "agreements": 17,
+    "disagreements": 2,
+    "agreement_rate": 0.8947,
+    "agreement_pct": 89.47
+  }
+}
