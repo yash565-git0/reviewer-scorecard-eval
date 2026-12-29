@@ -1,0 +1,41 @@
+"""Evaluation harness package for The Reviewer Scorecard."""
+
+from eval_harness.schemas import (
+    BugClass,
+    BugManifest,
+    ClassMetrics,
+    CommentType,
+    GradingRow,
+    JudgeAgreement,
+    Label,
+    ManifestEntry,
+    PRCommentEvidence,
+    PRMatrixEntry,
+    PRReviewerResult,
+    RawComment,
+    RawCommentsFile,
+    ReviewerMetrics,
+    ScorecardResults,
+    Severity,
+    Verdict,
+)
+
+__all__ = [
+    "BugClass",
+    "BugManifest",
+    "ClassMetrics",
+    "CommentType",
+    "GradingRow",
+    "JudgeAgreement",
+    "Label",
+    "ManifestEntry",
+    "PRCommentEvidence",
+    "PRMatrixEntry",
+    "PRReviewerResult",
+    "RawComment",
+    "RawCommentsFile",
+    "ReviewerMetrics",
+    "ScorecardResults",
+    "Severity",
+    "Verdict",
+]

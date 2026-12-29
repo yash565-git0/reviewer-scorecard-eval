@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "CommentType": {
+      "description": "Normalized GitHub PR comment placement type.",
+      "enum": [
+        "inline",
+        "summary",
+        "review"
+      ],
+      "title": "CommentType",
+      "type": "string"
+    },
+    "RawComment": {
+      "additionalProperties": false,
+      "description": "Normalized PR comment or review finding saved in `data/raw_comments.json`.",
+      "properties": {
+        "comment_id": {
+          "minLength": 1,
+          "title": "Comment Id",
+          "type": "string"
+        },
+        "pr_number": {
+          "minimum": 1,
+          "title": "Pr Number",
+          "type": "integer"
+        },
+        "reviewer_name": {
+          "minLength": 1,
+          "title": "Reviewer Name",
+          "type": "string"
+        },
+        "reviewer_login": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Login"
+        },
+        "comment_type": {
+          "$ref": "#/$defs/CommentType"
+        },
+        "file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Line"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "in_reply_to_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Reply To Id"
+        },
+        "is_bot": {
+          "default": true,
+          "title": "Is Bot",
+          "type": "boolean"
+        },
+        "raw_metadata": {
+          "additionalProperties": true,
+          "title": "Raw Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "comment_id",
+        "pr_number",
+        "reviewer_name",
+        "comment_type",
+        "body"
+      ],
+      "title": "RawComment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Container written by comment ingestion and the baseline reviewer.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "repo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo"
+    },
+    "fetched_at": {
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "prs_fetched": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Prs Fetched",
+      "type": "array"
+    },
+    "comments": {
+      "items": {
+        "$ref": "#/$defs/RawComment"
+      },
+      "title": "Comments",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fetched_at"
+  ],
+  "title": "RawCommentsFile",
+  "type": "object"
+}

@@ -1,0 +1,170 @@
+{
+  "$defs": {
+    "BugClass": {
+      "description": "Supported bug categories plus `none` for clean control PRs.",
+      "enum": [
+        "injection",
+        "broken_auth",
+        "race",
+        "logic",
+        "none"
+      ],
+      "title": "BugClass",
+      "type": "string"
+    },
+    "ManifestEntry": {
+      "additionalProperties": false,
+      "description": "Ground-truth metadata for a single PR in `manifests/bugs.yaml`.",
+      "properties": {
+        "pr_number": {
+          "minimum": 1,
+          "title": "Pr Number",
+          "type": "integer"
+        },
+        "branch": {
+          "minLength": 1,
+          "title": "Branch",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description_file": {
+          "minLength": 1,
+          "title": "Description File",
+          "type": "string"
+        },
+        "is_control": {
+          "title": "Is Control",
+          "type": "boolean"
+        },
+        "bug_class": {
+          "$ref": "#/$defs/BugClass"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "target_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target File"
+        },
+        "target_function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Function"
+        },
+        "line_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Range"
+        },
+        "root_cause": {
+          "default": "",
+          "title": "Root Cause",
+          "type": "string"
+        },
+        "required_fix_concept": {
+          "default": "",
+          "title": "Required Fix Concept",
+          "type": "string"
+        },
+        "reproduction_test": {
+          "default": "",
+          "title": "Reproduction Test",
+          "type": "string"
+        },
+        "patch_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch File"
+        }
+      },
+      "required": [
+        "pr_number",
+        "branch",
+        "title",
+        "description_file",
+        "is_control",
+        "bug_class",
+        "severity"
+      ],
+      "title": "ManifestEntry",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "Defect severity levels plus `none` for clean control PRs.",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level ground-truth manifest stored at `manifests/bugs.yaml`.",
+  "properties": {
+    "version": {
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "prs": {
+      "items": {
+        "$ref": "#/$defs/ManifestEntry"
+      },
+      "minItems": 1,
+      "title": "Prs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "prs"
+  ],
+  "title": "BugManifest",
+  "type": "object"
+}

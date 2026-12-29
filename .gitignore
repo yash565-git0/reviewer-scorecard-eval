@@ -1,0 +1,25 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Dashboard build outputs
+node_modules/
+dist/
+
+# Ephemeral / generated evaluation data (dashboard/public/results.json stays tracked)
+data/raw_comments.json
+data/pr_state.json
+
+# OS / Editor
+.DS_Store

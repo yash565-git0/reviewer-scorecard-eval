@@ -1,0 +1,672 @@
+{
+  "$defs": {
+    "BugClass": {
+      "description": "Supported bug categories plus `none` for clean control PRs.",
+      "enum": [
+        "injection",
+        "broken_auth",
+        "race",
+        "logic",
+        "none"
+      ],
+      "title": "BugClass",
+      "type": "string"
+    },
+    "ClassMetrics": {
+      "additionalProperties": false,
+      "description": "Precision, Recall, and F1 metrics for one reviewer within a single bug class.",
+      "properties": {
+        "bug_class": {
+          "$ref": "#/$defs/BugClass"
+        },
+        "total_prs": {
+          "minimum": 0,
+          "title": "Total Prs",
+          "type": "integer"
+        },
+        "tp": {
+          "minimum": 0,
+          "title": "Tp",
+          "type": "integer"
+        },
+        "fp": {
+          "minimum": 0,
+          "title": "Fp",
+          "type": "integer"
+        },
+        "fn": {
+          "minimum": 0,
+          "title": "Fn",
+          "type": "integer"
+        },
+        "ignored_style": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Ignored Style",
+          "type": "integer"
+        },
+        "precision": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Precision",
+          "type": "number"
+        },
+        "recall": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Recall",
+          "type": "number"
+        },
+        "f1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "F1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "bug_class",
+        "total_prs",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "title": "ClassMetrics",
+      "type": "object"
+    },
+    "CommentType": {
+      "description": "Normalized GitHub PR comment placement type.",
+      "enum": [
+        "inline",
+        "summary",
+        "review"
+      ],
+      "title": "CommentType",
+      "type": "string"
+    },
+    "JudgeAgreement": {
+      "additionalProperties": false,
+      "description": "Agreement summary comparing LLM-as-a-Judge labels to human spot-check labels.",
+      "properties": {
+        "judge_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Judge Model"
+        },
+        "total_judge_labeled": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Judge Labeled",
+          "type": "integer"
+        },
+        "total_human_labeled": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Total Human Labeled",
+          "type": "integer"
+        },
+        "overlap_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Overlap Count",
+          "type": "integer"
+        },
+        "agreements": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Agreements",
+          "type": "integer"
+        },
+        "disagreements": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Disagreements",
+          "type": "integer"
+        },
+        "agreement_rate": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agreement Rate"
+        },
+        "agreement_pct": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agreement Pct"
+        }
+      },
+      "title": "JudgeAgreement",
+      "type": "object"
+    },
+    "Label": {
+      "description": "Per-comment grading label assigned by LLM-as-a-Judge and/or human spot-check.",
+      "enum": [
+        "TP",
+        "FP",
+        "IGNORE_STYLE"
+      ],
+      "title": "Label",
+      "type": "string"
+    },
+    "PRCommentEvidence": {
+      "additionalProperties": false,
+      "description": "Auditable comment record attached to a PR matrix cell in `results.json`.",
+      "properties": {
+        "comment_id": {
+          "minLength": 1,
+          "title": "Comment Id",
+          "type": "string"
+        },
+        "reviewer_name": {
+          "minLength": 1,
+          "title": "Reviewer Name",
+          "type": "string"
+        },
+        "comment_type": {
+          "$ref": "#/$defs/CommentType"
+        },
+        "file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "label_source": {
+          "default": "unlabeled",
+          "enum": [
+            "human",
+            "judge",
+            "unlabeled"
+          ],
+          "title": "Label Source",
+          "type": "string"
+        },
+        "judge_label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "judge_rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Judge Rationale"
+        },
+        "human_label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "human_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Notes"
+        },
+        "line_proximity_ok": {
+          "default": false,
+          "title": "Line Proximity Ok",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "comment_id",
+        "reviewer_name",
+        "comment_type",
+        "body"
+      ],
+      "title": "PRCommentEvidence",
+      "type": "object"
+    },
+    "PRMatrixEntry": {
+      "additionalProperties": false,
+      "description": "Ground-truth PR record paired with every reviewer's verdict and comments.",
+      "properties": {
+        "pr_number": {
+          "minimum": 1,
+          "title": "Pr Number",
+          "type": "integer"
+        },
+        "branch": {
+          "minLength": 1,
+          "title": "Branch",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "is_control": {
+          "title": "Is Control",
+          "type": "boolean"
+        },
+        "bug_class": {
+          "$ref": "#/$defs/BugClass"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "target_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target File"
+        },
+        "target_function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Function"
+        },
+        "line_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Range"
+        },
+        "root_cause": {
+          "default": "",
+          "title": "Root Cause",
+          "type": "string"
+        },
+        "required_fix_concept": {
+          "default": "",
+          "title": "Required Fix Concept",
+          "type": "string"
+        },
+        "reproduction_test": {
+          "default": "",
+          "title": "Reproduction Test",
+          "type": "string"
+        },
+        "reviewer_results": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PRReviewerResult"
+          },
+          "title": "Reviewer Results",
+          "type": "object"
+        }
+      },
+      "required": [
+        "pr_number",
+        "branch",
+        "title",
+        "is_control",
+        "bug_class",
+        "severity"
+      ],
+      "title": "PRMatrixEntry",
+      "type": "object"
+    },
+    "PRReviewerResult": {
+      "additionalProperties": false,
+      "description": "Deduplicated verdict and raw comment evidence for one reviewer on one PR.",
+      "properties": {
+        "reviewer_name": {
+          "minLength": 1,
+          "title": "Reviewer Name",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "tp_count": {
+          "minimum": 0,
+          "title": "Tp Count",
+          "type": "integer"
+        },
+        "raw_tp_comments": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Raw Tp Comments",
+          "type": "integer"
+        },
+        "fp_count": {
+          "minimum": 0,
+          "title": "Fp Count",
+          "type": "integer"
+        },
+        "fn_count": {
+          "minimum": 0,
+          "title": "Fn Count",
+          "type": "integer"
+        },
+        "ignored_style_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Ignored Style Count",
+          "type": "integer"
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/$defs/PRCommentEvidence"
+          },
+          "title": "Comments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reviewer_name",
+        "verdict",
+        "tp_count",
+        "fp_count",
+        "fn_count"
+      ],
+      "title": "PRReviewerResult",
+      "type": "object"
+    },
+    "ReviewerMetrics": {
+      "additionalProperties": false,
+      "description": "Aggregate and per-bug-class evaluation metrics for a single reviewer.",
+      "properties": {
+        "reviewer_name": {
+          "minLength": 1,
+          "title": "Reviewer Name",
+          "type": "string"
+        },
+        "tp": {
+          "minimum": 0,
+          "title": "Tp",
+          "type": "integer"
+        },
+        "fp": {
+          "minimum": 0,
+          "title": "Fp",
+          "type": "integer"
+        },
+        "fn": {
+          "minimum": 0,
+          "title": "Fn",
+          "type": "integer"
+        },
+        "ignored_style": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Ignored Style",
+          "type": "integer"
+        },
+        "precision": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Precision",
+          "type": "number"
+        },
+        "recall": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Recall",
+          "type": "number"
+        },
+        "f1": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "F1",
+          "type": "number"
+        },
+        "control_prs_flagged": {
+          "minimum": 0,
+          "title": "Control Prs Flagged",
+          "type": "integer"
+        },
+        "control_prs_total": {
+          "minimum": 0,
+          "title": "Control Prs Total",
+          "type": "integer"
+        },
+        "control_fpr": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Control Fpr",
+          "type": "number"
+        },
+        "by_class": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ClassMetrics"
+          },
+          "title": "By Class",
+          "type": "object"
+        }
+      },
+      "required": [
+        "reviewer_name",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1",
+        "control_prs_flagged",
+        "control_prs_total",
+        "control_fpr"
+      ],
+      "title": "ReviewerMetrics",
+      "type": "object"
+    },
+    "Severity": {
+      "description": "Defect severity levels plus `none` for clean control PRs.",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Verdict": {
+      "description": "Per-(PR, reviewer) matrix cell verdict after deduplication.",
+      "enum": [
+        "TP",
+        "FN",
+        "FP",
+        "CLEAN"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Final exported scorecard artifact consumed by `dashboard/public/results.json`.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "is_mock": {
+      "default": false,
+      "title": "Is Mock",
+      "type": "boolean"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "repo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo"
+    },
+    "total_prs": {
+      "minimum": 0,
+      "title": "Total Prs",
+      "type": "integer"
+    },
+    "buggy_prs": {
+      "minimum": 0,
+      "title": "Buggy Prs",
+      "type": "integer"
+    },
+    "control_prs": {
+      "minimum": 0,
+      "title": "Control Prs",
+      "type": "integer"
+    },
+    "reviewers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reviewers",
+      "type": "array"
+    },
+    "reviewer_metrics": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ReviewerMetrics"
+      },
+      "title": "Reviewer Metrics",
+      "type": "object"
+    },
+    "pr_matrix": {
+      "items": {
+        "$ref": "#/$defs/PRMatrixEntry"
+      },
+      "title": "Pr Matrix",
+      "type": "array"
+    },
+    "judge_agreement": {
+      "$ref": "#/$defs/JudgeAgreement"
+    }
+  },
+  "required": [
+    "generated_at",
+    "total_prs",
+    "buggy_prs",
+    "control_prs"
+  ],
+  "title": "ScorecardResults",
+  "type": "object"
+}
