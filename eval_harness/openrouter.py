@@ -65,13 +65,13 @@ def parse_json_object(content: str) -> dict[str, Any]:
         cleaned = fence_match.group(1).strip()
 
     try:
-        parsed = json.loads(cleaned)
+        parsed = json.loads(cleaned, strict=False)
     except json.JSONDecodeError:
         start = cleaned.find("{")
         end = cleaned.rfind("}")
         if start == -1 or end == -1 or end <= start:
             raise
-        parsed = json.loads(cleaned[start : end + 1])
+        parsed = json.loads(cleaned[start : end + 1], strict=False)
 
     if not isinstance(parsed, dict):
         raise ValueError(f"Expected JSON object, got {type(parsed).__name__}")
@@ -216,10 +216,11 @@ class OpenRouterClient:
             "max_tokens": max_tokens if max_tokens is not None else self.config.max_tokens,
         }
         if effort:
-            # Send both OpenAI-compatible `reasoning_effort` and OpenRouter's unified `reasoning`
-            # object so GLM and compatible providers honor the configured effort budget.
+            # Send OpenAI-compatible `reasoning_effort` everywhere, and OpenRouter's nested
+            # `reasoning` object only on OpenRouter (providers like Sarvam reject it).
             payload["reasoning_effort"] = effort
-            payload["reasoning"] = {"effort": effort}
+            if "openrouter.ai" in self.config.base_url.lower():
+                payload["reasoning"] = {"effort": effort}
         if response_format is not None:
             payload["response_format"] = response_format
         return payload
